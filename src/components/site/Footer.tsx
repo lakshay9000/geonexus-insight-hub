@@ -8,11 +8,15 @@ export function Footer() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[oklch(0.82_0.15_85_/_0.6)] to-transparent" />
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-4 lg:px-10">
         <div className="lg:col-span-2">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Logo className="h-14 w-14" />
-            <div>
-              <div className="font-display text-xl tracking-widest text-gold">GEONEXUS</div>
-              <div className="font-display text-[11px] tracking-[0.4em] text-gold-bright/80">360°</div>
+            <div style={{ filter: "drop-shadow(0 0 18px oklch(0.82 0.15 85 / 0.3))" }}>
+              <div className="font-display text-xl tracking-[0.2em] text-gold whitespace-nowrap">
+                GEONEXUS<span className="text-gold-bright">360</span>
+              </div>
+              <div className="mt-1.5 font-serif italic text-[11px] tracking-[0.28em] uppercase text-foreground/55">
+                Making Sense of World Headlines
+              </div>
             </div>
           </div>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-foreground/70">
@@ -39,9 +43,12 @@ export function Footer() {
             {[
               { to: "/", label: "Home" },
               { to: "/about", label: "About" },
-              { to: "/videos", label: "Videos" },
+              { to: "/videos", label: "YouTube Shorts" },
               { to: "/global-developments", label: "Global Developments" },
               { to: "/topics", label: "Topics" },
+              { to: "/countries", label: "Countries" },
+              { to: "/maps", label: "Maps" },
+              { to: "/resources", label: "Resources" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.to}>

@@ -79,3 +79,13 @@ export const shorts = [
 export const YOUTUBE_URL = "https://www.youtube.com/@GeoNexus360";
 export const INSTAGRAM_URL = "https://www.instagram.com/geonexus360";
 export const EMAIL = "contact@geonexus360.com";
+
+export const breakingNews = [
+  { category: "Nuclear", title: "India secures uranium agreement" },
+  { category: "Critical Minerals", title: "China expands rare earth export controls" },
+  { category: "Energy", title: "OPEC+ extends production cuts" },
+  { category: "Defence", title: "NATO summit concludes" },
+  { category: "Semiconductors", title: "US announces new semiconductor restrictions" },
+  { category: "Indo-Pacific", title: "Quad reaffirms maritime cooperation" },
+  { category: "Trade", title: "Red Sea shipping volumes remain below 2023 levels" },
+] as const;
