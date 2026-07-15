@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -30,6 +31,11 @@ const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
   path: '/global-developments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -44,6 +50,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/global-developments' | '/topics' | '/videos'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/global-developments'
+    | '/topics'
+    | '/videos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/global-developments' | '/topics' | '/videos'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/global-developments'
+    | '/topics'
+    | '/videos'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/contact'
     | '/global-developments'
     | '/topics'
     | '/videos'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
   TopicsRoute: typeof TopicsRoute
   VideosRoute: typeof VideosRoute
@@ -108,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlobalDevelopmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
   TopicsRoute: TopicsRoute,
   VideosRoute: VideosRoute,
