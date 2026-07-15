@@ -8,6 +8,7 @@ import {
   TopicsCloud,
   AboutSummary,
   ContactBlock,
+  FeaturedShort,
 } from "@/components/site/sections";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -31,7 +32,9 @@ function Index() {
     <PageShell>
       <Hero />
 
-      <section id="developments" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <FeaturedShort />
+
+      <section id="developments" className="mx-auto max-w-7xl px-6 py-28 lg:px-10 lg:py-36">
         <div className="flex items-end justify-between gap-6">
           <SectionHeader
             eyebrow="Global Developments"

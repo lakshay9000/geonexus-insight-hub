@@ -1,29 +1,41 @@
 import { Link } from "@tanstack/react-router";
 import { Play, ArrowRight, Youtube, Instagram, Mail } from "lucide-react";
 import heroEarth from "@/assets/hero-earth.jpg";
+import featuredShortImg from "@/assets/featured-short.jpg";
 import { developments, topics, shorts, YOUTUBE_URL, INSTAGRAM_URL, EMAIL } from "./data";
 
 /* ---------- HERO ---------- */
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 gradient-radial-hero" />
-      {/* stars */}
+      {/* Realistic Earth as hero backdrop */}
+      <div className="pointer-events-none absolute inset-0">
+        <img
+          src={heroEarth}
+          alt="Illuminated Earth showing Asia, Europe and Indo-Pacific trade routes"
+          width={1280}
+          height={1280}
+          className="absolute right-[-15%] top-1/2 h-[130%] w-auto -translate-y-1/2 max-w-none opacity-90 lg:right-[-8%] lg:h-[120%] animate-float"
+          style={{ filter: "drop-shadow(0 0 120px oklch(0.55 0.18 55 / 0.35))" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.06_260)] via-[oklch(0.16_0.06_260_/_0.85)] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.6)] via-transparent to-[oklch(0.16_0.06_260)]" />
+      </div>
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
             "radial-gradient(1px 1px at 20% 30%, white, transparent), radial-gradient(1px 1px at 70% 60%, white, transparent), radial-gradient(1px 1px at 40% 80%, white, transparent), radial-gradient(1px 1px at 85% 20%, white, transparent), radial-gradient(1px 1px at 10% 70%, white, transparent)",
           backgroundSize: "400px 400px",
         }}
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-2 lg:px-10 lg:py-32">
-        <div className="animate-fade-up">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-24 lg:grid-cols-12 lg:px-10 lg:py-40">
+        <div className="animate-fade-up lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-navy bg-navy-surface/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-gold-bright">
             <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.72_0.2_55)] animate-pulse" />
             Independent · Data-Driven · Visual
           </div>
-          <h1 className="mt-6 font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 font-serif leading-[1.02] tracking-tight text-[2.9rem] sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem]">
             <span className="text-gold">Understanding</span>{" "}
             <span className="gradient-gold-text">Global Power,</span>{" "}
             <br className="hidden sm:block" />
@@ -31,77 +43,32 @@ export function Hero() {
             <span className="text-foreground/90">&</span>{" "}
             <span className="gradient-gold-text">Strategy</span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/75 lg:text-lg">
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/80 lg:text-lg">
             GeoNexus360 creates concise, data-driven YouTube Shorts explaining
             geopolitics, international relations, defence, global trade, energy
             security, critical minerals, semiconductors and India's strategic
             interests.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[oklch(0.82_0.15_85)] to-[oklch(0.72_0.2_55)] px-6 py-3 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-gold-glow transition-all hover:shadow-[0_20px_60px_-15px_oklch(0.72_0.2_55/0.7)] hover:scale-[1.03]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[oklch(0.55_0.24_25)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_15px_45px_-15px_oklch(0.55_0.24_25_/_0.9)] transition-all hover:bg-[oklch(0.6_0.26_25)] hover:scale-[1.04] hover:shadow-[0_20px_60px_-15px_oklch(0.6_0.26_25/0.9)]"
             >
-              <Play size={16} fill="currentColor" /> Watch on YouTube
+              <Youtube size={18} fill="currentColor" className="text-white" /> Watch on YouTube
             </a>
             <Link
               to="/topics"
-              className="group inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-transparent px-6 py-3 text-sm font-semibold text-gold-bright transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:bg-[oklch(0.72_0.2_55_/_0.08)]"
+              className="group inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.5)] bg-transparent px-7 py-3.5 text-sm font-semibold text-gold-bright transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:bg-[oklch(0.72_0.2_55_/_0.08)]"
             >
               Explore Topics <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <div className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-navy pt-6">
+          <div className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-navy pt-6">
             <Stat label="Topics" value="14+" />
             <Stat label="Shorts / Month" value="Daily" />
             <Stat label="Regions" value="Global" />
-          </div>
-        </div>
-
-        {/* Earth */}
-        <div className="relative flex items-center justify-center animate-fade-up" style={{ animationDelay: "200ms" }}>
-          <div className="relative aspect-square w-full max-w-[560px]">
-            <div
-              className="absolute inset-0 rounded-full blur-3xl opacity-60"
-              style={{
-                background:
-                  "radial-gradient(circle at 55% 50%, oklch(0.72 0.2 55 / 0.55), transparent 60%)",
-              }}
-            />
-            <div className="absolute inset-6 rounded-full border border-[oklch(0.82_0.15_85_/_0.15)]" />
-            <div className="absolute inset-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.08)]" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <img
-                src={heroEarth}
-                alt="Illuminated rotating Earth"
-                width={1280}
-                height={1280}
-                className="animate-spin-slow rounded-full object-cover drop-shadow-[0_0_60px_oklch(0.72_0.2_55/0.35)]"
-                style={{ width: "88%", height: "88%" }}
-              />
-            </div>
-            {/* orbital dots */}
-            <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: "40s" }}>
-              <div className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-[oklch(0.9_0.17_90)] shadow-[0_0_20px_oklch(0.9_0.17_90)]" />
-            </div>
-            <div className="absolute inset-0 animate-spin-slow" style={{ animationDuration: "80s", animationDirection: "reverse" }}>
-              <div className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[oklch(0.72_0.2_55)] shadow-[0_0_16px_oklch(0.72_0.2_55)]" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Ticker */}
-      <div className="relative border-y border-navy bg-navy-surface/40 backdrop-blur">
-        <div className="flex overflow-hidden py-3">
-          <div className="flex shrink-0 animate-ticker gap-10 whitespace-nowrap px-6 text-xs uppercase tracking-[0.35em] text-foreground/50">
-            {[...topics, ...topics].map((t, i) => (
-              <span key={i} className="flex items-center gap-10">
-                <span className="text-gold">◆</span> {t}
-              </span>
-            ))}
           </div>
         </div>
       </div>
@@ -115,6 +82,74 @@ function Stat({ label, value }: { label: string; value: string }) {
       <div className="font-serif text-2xl text-gold-bright">{value}</div>
       <div className="mt-1 text-[10px] uppercase tracking-[0.25em] text-foreground/50">{label}</div>
     </div>
+  );
+}
+
+/* ---------- FEATURED SHORT ---------- */
+export function FeaturedShort() {
+  return (
+    <section className="relative overflow-hidden border-y border-navy bg-navy-surface/20">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <SectionHeader
+          eyebrow="Featured YouTube Short"
+          title="This week's must-watch explainer."
+          description="Our latest one-minute breakdown of a strategic development shaping the world right now."
+        />
+        <div className="grid gap-10 lg:grid-cols-5 lg:items-center">
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative col-span-3 block overflow-hidden rounded-xl border border-navy shadow-gold-glow"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={featuredShortImg}
+                alt="Featured GeoNexus360 YouTube Short thumbnail"
+                loading="lazy"
+                width={1600}
+                height={912}
+                className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.06_260)] via-transparent to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[oklch(0.55_0.24_25)] shadow-[0_20px_50px_oklch(0.55_0.24_25_/_0.6)] transition-all group-hover:scale-110 group-hover:bg-[oklch(0.6_0.26_25)]">
+                  <Play size={30} fill="currentColor" className="translate-x-0.5 text-white" />
+                </div>
+              </div>
+              <span className="absolute left-5 top-5 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.8)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-bright backdrop-blur">
+                Energy · Chokepoints
+              </span>
+              <span className="absolute right-5 top-5 rounded bg-[oklch(0.55_0.24_25)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                New · 1:04
+              </span>
+            </div>
+          </a>
+          <div className="col-span-2 animate-fade-up">
+            <div className="text-[10px] uppercase tracking-[0.4em] text-gold-bright">Featured Short</div>
+            <h3 className="mt-4 font-serif text-3xl leading-tight text-gold lg:text-4xl">
+              Why the Strait of Hormuz Still Runs the World Economy
+            </h3>
+            <p className="mt-5 text-base leading-relaxed text-foreground/75">
+              Roughly a fifth of the world's oil sails through a 33-kilometre-wide chokepoint. In sixty seconds, we unpack why the Strait of Hormuz remains the single most consequential piece of water on the planet — and what shifting alliances in the Gulf mean for prices, sanctions and India's energy security.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[oklch(0.55_0.24_25)] px-6 py-3 text-sm font-semibold text-white shadow-[0_15px_45px_-15px_oklch(0.55_0.24_25_/_0.9)] transition-all hover:bg-[oklch(0.6_0.26_25)] hover:scale-[1.04]"
+              >
+                <Youtube size={16} fill="currentColor" /> Watch the Short
+              </a>
+              <Link to="/videos" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold hover:text-[oklch(0.72_0.2_55)]">
+                All Shorts <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
