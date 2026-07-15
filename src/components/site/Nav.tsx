@@ -39,7 +39,7 @@ export function Nav() {
           onClick={() => setOpen(false)}
           aria-label="GeoNexus360 home"
         >
-          <Logo className="h-13 w-13 transition-transform duration-500 group-hover:rotate-12" />
+          <Logo className="h-[3.3rem] w-[3.3rem] transition-transform duration-500 group-hover:rotate-12" />
           <span className="font-display whitespace-nowrap text-gold text-xl sm:text-2xl md:text-[1.6rem] lg:text-[1.75rem] tracking-[0.18em] leading-none">
             GEONEXUS<span className="text-gold-bright">360</span>
           </span>
