@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TopicsRouteImport } from './routes/topics'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
@@ -24,6 +25,11 @@ const VideosRoute = VideosRouteImport.update({
 const TopicsRoute = TopicsRouteImport.update({
   id: '/topics',
   path: '/topics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/privacy': typeof PrivacyRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/privacy': typeof PrivacyRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/privacy': typeof PrivacyRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/global-developments'
+    | '/privacy'
     | '/topics'
     | '/videos'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/global-developments'
+    | '/privacy'
     | '/topics'
     | '/videos'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/global-developments'
+    | '/privacy'
     | '/topics'
     | '/videos'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
+  PrivacyRoute: typeof PrivacyRoute
   TopicsRoute: typeof TopicsRoute
   VideosRoute: typeof VideosRoute
 }
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/topics'
       fullPath: '/topics'
       preLoaderRoute: typeof TopicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/global-developments': {
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
+  PrivacyRoute: PrivacyRoute,
   TopicsRoute: TopicsRoute,
   VideosRoute: VideosRoute,
 }
