@@ -33,12 +33,16 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <Link to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
-          <Logo className="h-11 w-11 transition-transform duration-500 group-hover:rotate-12" />
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-lg tracking-widest text-gold">GEONEXUS</span>
-            <span className="font-display text-[10px] tracking-[0.4em] text-gold-bright/80">360°</span>
-          </div>
+        <Link
+          to="/"
+          className="flex items-center gap-3 group shrink-0"
+          onClick={() => setOpen(false)}
+          aria-label="GeoNexus360 home"
+        >
+          <Logo className="h-13 w-13 transition-transform duration-500 group-hover:rotate-12" />
+          <span className="font-display whitespace-nowrap text-gold text-xl sm:text-2xl md:text-[1.6rem] lg:text-[1.75rem] tracking-[0.18em] leading-none">
+            GEONEXUS<span className="text-gold-bright">360</span>
+          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
