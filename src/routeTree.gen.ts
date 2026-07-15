@@ -12,9 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as MapsRouteImport } from './routes/maps'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as CountriesRouteImport } from './routes/countries'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -34,9 +37,19 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapsRoute = MapsRouteImport.update({
+  id: '/maps',
+  path: '/maps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
@@ -47,6 +60,11 @@ const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesRoute = CountriesRouteImport.update({
+  id: '/countries',
+  path: '/countries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -69,9 +87,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
@@ -80,9 +101,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
@@ -92,9 +116,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
+  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
+  '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
@@ -105,9 +132,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/countries'
     | '/disclaimer'
     | '/global-developments'
+    | '/maps'
     | '/privacy'
+    | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
@@ -116,9 +146,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/countries'
     | '/disclaimer'
     | '/global-developments'
+    | '/maps'
     | '/privacy'
+    | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
@@ -127,9 +160,12 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/countries'
     | '/disclaimer'
     | '/global-developments'
+    | '/maps'
     | '/privacy'
+    | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
@@ -139,9 +175,12 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  CountriesRoute: typeof CountriesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
+  MapsRoute: typeof MapsRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TopicsRoute: typeof TopicsRoute
   VideosRoute: typeof VideosRoute
@@ -170,11 +209,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maps': {
+      id: '/maps'
+      path: '/maps'
+      fullPath: '/maps'
+      preLoaderRoute: typeof MapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/global-developments': {
@@ -189,6 +242,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries': {
+      id: '/countries'
+      path: '/countries'
+      fullPath: '/countries'
+      preLoaderRoute: typeof CountriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -219,9 +279,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  CountriesRoute: CountriesRoute,
   DisclaimerRoute: DisclaimerRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
+  MapsRoute: MapsRoute,
   PrivacyRoute: PrivacyRoute,
+  ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TopicsRoute: TopicsRoute,
   VideosRoute: VideosRoute,
