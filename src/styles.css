@@ -161,6 +161,8 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    font-size: 1.0625rem; /* 17px — ~12% larger for editorial readability */
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4, h5 {

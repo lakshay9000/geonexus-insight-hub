@@ -2,14 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { developments } from "./data";
+import { breakingNews } from "./data";
 
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/videos", label: "Videos" },
+  { to: "/videos", label: "YouTube Shorts" },
   { to: "/global-developments", label: "Global Developments" },
   { to: "/topics", label: "Topics" },
+  { to: "/countries", label: "Countries" },
+  { to: "/maps", label: "Maps" },
+  { to: "/resources", label: "Resources" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -32,25 +35,33 @@ export function Nav() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 lg:px-10">
         <Link
           to="/"
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-4 group shrink-0"
           onClick={() => setOpen(false)}
           aria-label="GeoNexus360 home"
         >
-          <Logo className="h-[3.3rem] w-[3.3rem] transition-transform duration-500 group-hover:rotate-12" />
-          <span className="font-display whitespace-nowrap text-gold text-xl sm:text-2xl md:text-[1.6rem] lg:text-[1.75rem] tracking-[0.18em] leading-none">
-            GEONEXUS<span className="text-gold-bright">360</span>
+          <Logo className="h-[3.3rem] w-[3.3rem] shrink-0 transition-transform duration-500 group-hover:rotate-12" />
+          <span
+            className="flex flex-col leading-none"
+            style={{ filter: "drop-shadow(0 0 18px oklch(0.82 0.15 85 / 0.35))" }}
+          >
+            <span className="font-display whitespace-nowrap text-gold text-lg sm:text-2xl md:text-[1.55rem] lg:text-[1.75rem] tracking-[0.18em]">
+              GEONEXUS<span className="text-gold-bright">360</span>
+            </span>
+            <span className="mt-1.5 hidden sm:block font-serif italic text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-foreground/55">
+              Making Sense of World Headlines
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-0.5">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="relative px-3 py-2 text-[13px] font-medium text-foreground/80 transition-colors hover:text-[oklch(0.72_0.2_55)] lg:px-4 lg:text-sm"
+              className="relative px-2.5 py-2 text-[12.5px] font-medium text-foreground/80 whitespace-nowrap transition-colors hover:text-[oklch(0.72_0.2_55)]"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
@@ -61,14 +72,14 @@ export function Nav() {
             href="https://www.youtube.com/@GeoNexus360"
             target="_blank"
             rel="noreferrer"
-            className="ml-3 inline-flex items-center gap-2 rounded-full bg-[oklch(0.55_0.24_25)] px-4 py-2 text-xs font-semibold text-white shadow-[0_10px_30px_-10px_oklch(0.55_0.24_25_/_0.7)] transition-all hover:bg-[oklch(0.6_0.26_25)] hover:scale-105 lg:text-sm"
+            className="ml-3 inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.6)] bg-gradient-to-b from-[oklch(0.88_0.16_88)] to-[oklch(0.68_0.14_75)] px-4 py-2 text-xs font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_10px_30px_-10px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-105"
           >
             <span className="text-[10px]">▶</span> Subscribe
           </a>
         </nav>
 
         <button
-          className="md:hidden text-gold p-2"
+          className="xl:hidden text-gold p-2"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -77,7 +88,7 @@ export function Nav() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-navy bg-navy-deep/95 backdrop-blur-xl">
+        <div className="xl:hidden border-t border-navy bg-navy-deep/95 backdrop-blur-xl">
           <div className="flex flex-col px-6 py-4">
             {links.map((l) => (
               <Link
@@ -95,16 +106,15 @@ export function Nav() {
         </div>
       )}
 
-      {/* Live global developments ticker */}
+      {/* Breaking news ticker */}
       <div className="border-t border-navy/70 bg-navy-deep/70 backdrop-blur">
         <div className="mx-auto flex max-w-[100vw] items-center gap-4 overflow-hidden px-4 py-1.5">
-          <span className="flex shrink-0 items-center gap-1.5 rounded-sm bg-[oklch(0.55_0.24_25)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white">
-            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> Live
+          <span className="flex shrink-0 items-center gap-1.5 rounded-sm bg-[oklch(0.55_0.24_25)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 🔴 Breaking
           </span>
-          <span className="hidden sm:inline text-[9px] uppercase tracking-[0.3em] text-gold-bright shrink-0">Global Developments</span>
           <div className="relative flex-1 overflow-hidden">
-            <div className="flex animate-ticker gap-10 whitespace-nowrap text-[11px] text-foreground/75">
-              {[...developments, ...developments].map((d, i) => (
+            <div className="flex animate-ticker gap-10 whitespace-nowrap text-[11.5px] text-foreground/80">
+              {[...breakingNews, ...breakingNews].map((d, i) => (
                 <span key={i} className="flex items-center gap-3">
                   <span className="text-[oklch(0.72_0.2_55)]">▸</span>
                   <span className="text-gold-bright font-semibold uppercase tracking-wider text-[10px]">{d.category}</span>

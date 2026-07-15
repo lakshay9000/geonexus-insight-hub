@@ -54,9 +54,9 @@ export function Hero() {
               href={YOUTUBE_URL}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[oklch(0.55_0.24_25)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_15px_45px_-15px_oklch(0.55_0.24_25_/_0.9)] transition-all hover:bg-[oklch(0.6_0.26_25)] hover:scale-[1.04] hover:shadow-[0_20px_60px_-15px_oklch(0.6_0.26_25/0.9)]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-7 py-3.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
             >
-              <Youtube size={18} fill="currentColor" className="text-white" /> Watch on YouTube
+              <Play size={16} fill="currentColor" /> Watch on YouTube
             </a>
             <Link
               to="/topics"
@@ -138,9 +138,9 @@ export function FeaturedShort() {
                 href={YOUTUBE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[oklch(0.55_0.24_25)] px-6 py-3 text-sm font-semibold text-white shadow-[0_15px_45px_-15px_oklch(0.55_0.24_25_/_0.9)] transition-all hover:bg-[oklch(0.6_0.26_25)] hover:scale-[1.04]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-6 py-3 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
               >
-                <Youtube size={16} fill="currentColor" /> Watch the Short
+                <Play size={14} fill="currentColor" /> Watch the Short
               </a>
               <Link to="/videos" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold hover:text-[oklch(0.72_0.2_55)]">
                 All Shorts <ArrowRight size={14} />

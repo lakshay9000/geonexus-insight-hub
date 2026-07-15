@@ -6,7 +6,7 @@ export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-navy-deep text-foreground">
       <Nav />
-      <main className="pt-28">{children}</main>
+      <main className="pt-32 lg:pt-36">{children}</main>
       <Footer />
     </div>
   );
