@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TopicsRouteImport } from './routes/topics'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -26,6 +27,11 @@ const VideosRoute = VideosRouteImport.update({
 const TopicsRoute = TopicsRouteImport.update({
   id: '/topics',
   path: '/topics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/global-developments'
     | '/privacy'
+    | '/sitemap.xml'
     | '/topics'
     | '/videos'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/global-developments'
     | '/privacy'
+    | '/sitemap.xml'
     | '/topics'
     | '/videos'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/global-developments'
     | '/privacy'
+    | '/sitemap.xml'
     | '/topics'
     | '/videos'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TopicsRoute: typeof TopicsRoute
   VideosRoute: typeof VideosRoute
 }
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/topics'
       fullPath: '/topics'
       preLoaderRoute: typeof TopicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TopicsRoute: TopicsRoute,
   VideosRoute: VideosRoute,
 }
