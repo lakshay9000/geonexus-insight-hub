@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Youtube, Instagram, Mail } from "lucide-react";
 import { Logo } from "./Logo";
-import { YOUTUBE_URL, INSTAGRAM_URL, EMAIL } from "./data";
 
 export function Footer() {
   return (
@@ -26,13 +25,13 @@ export function Footer() {
             concise, data-driven visual storytelling.
           </p>
           <div className="mt-6 flex items-center gap-3">
-            <SocialIcon href={YOUTUBE_URL} label="YouTube">
+            <SocialIcon href="https://www.youtube.com/@GeoNexus360" label="YouTube">
               <Youtube size={18} />
             </SocialIcon>
-            <SocialIcon href={INSTAGRAM_URL} label="Instagram">
+            <SocialIcon href="https://www.instagram.com/geonexus360" label="Instagram">
               <Instagram size={18} />
             </SocialIcon>
-            <SocialIcon href={`mailto:${EMAIL}`} label="Email">
+            <SocialIcon href="mailto:contact@geonexus360.com" label="Email">
               <Mail size={18} />
             </SocialIcon>
           </div>
@@ -110,7 +109,7 @@ function SocialIcon({
       href={href}
       aria-label={label}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noreferrer"
       className="flex h-10 w-10 items-center justify-center rounded-full border border-navy bg-navy-surface text-gold transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:scale-110"
     >
       {children}

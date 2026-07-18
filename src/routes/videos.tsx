@@ -32,7 +32,7 @@ function Videos() {
           <a
             href={YOUTUBE_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[oklch(0.82_0.15_85)] to-[oklch(0.72_0.2_55)] px-5 py-2.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] transition-transform hover:scale-105"
           >
             <Play size={14} fill="currentColor" /> Open YouTube Channel
