@@ -53,7 +53,7 @@ export function Hero() {
             <a
               href={YOUTUBE_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-7 py-3.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
             >
               <Play size={16} fill="currentColor" /> Watch on YouTube
@@ -99,7 +99,7 @@ export function FeaturedShort() {
           <a
             href={YOUTUBE_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="group relative col-span-3 block overflow-hidden rounded-xl border border-navy shadow-gold-glow"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
@@ -137,7 +137,7 @@ export function FeaturedShort() {
               <a
                 href={YOUTUBE_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-6 py-3 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
               >
                 <Play size={14} fill="currentColor" /> Watch the Short
@@ -215,7 +215,7 @@ export function DevelopmentsGrid({ limit }: { limit?: number }) {
             <a
               href={YOUTUBE_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright transition-colors hover:text-[oklch(0.72_0.2_55)]"
             >
               <Play size={12} fill="currentColor" /> Watch Related Short
@@ -244,7 +244,7 @@ export function ShortsGrid() {
           key={s.title}
           href={YOUTUBE_URL}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
         >
           <div className={`relative aspect-[9/16] max-h-[420px] overflow-hidden bg-gradient-to-br ${gradients[i % gradients.length]}`}>
@@ -361,7 +361,7 @@ export function ContactBlock() {
           key={i.label}
           href={i.href}
           target={i.href.startsWith("http") ? "_blank" : undefined}
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group flex items-center gap-4 rounded-lg border border-navy bg-navy-surface/60 p-6 transition-all hover:border-[oklch(0.72_0.2_55)] hover:-translate-y-1 hover:shadow-gold-glow"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-full border border-navy bg-navy-deep text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)] group-hover:border-[oklch(0.72_0.2_55)]">
