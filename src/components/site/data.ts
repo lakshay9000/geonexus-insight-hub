@@ -76,7 +76,7 @@ export const shorts = [
   { title: "AI Compute — The New Strategic Weapon", duration: "1:20", tag: "AI" },
 ] as const;
 
-export const YOUTUBE_URL = "https://www.youtube.com/@GeoNexus360";
+export const YOUTUBE_URL = "https://youtube.com/@geonexus360";
 export const INSTAGRAM_URL = "https://www.instagram.com/geonexus360";
 export const EMAIL = "contact@geonexus360.com";
 
