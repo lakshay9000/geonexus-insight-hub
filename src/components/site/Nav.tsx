@@ -69,9 +69,9 @@ export function Nav() {
             </Link>
           ))}
           <a
-            href="https://www.youtube.com/@GeoNexus360"
+            href="https://youtube.com/@geonexus360"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="ml-3 inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.6)] bg-gradient-to-b from-[oklch(0.88_0.16_88)] to-[oklch(0.68_0.14_75)] px-4 py-2 text-xs font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_10px_30px_-10px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-105"
           >
             <span className="text-[10px]">▶</span> Subscribe

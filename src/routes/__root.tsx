@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           url: "/",
           description: "Independent digital media platform on geopolitics, defence, global trade, energy security and India's strategic interests.",
           sameAs: [
-            "https://www.youtube.com/@GeoNexus360",
+            "https://youtube.com/@geonexus360",
             "https://www.instagram.com/geonexus360",
           ],
         }),
