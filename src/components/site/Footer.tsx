@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Youtube, Instagram, Mail } from "lucide-react";
 import { Logo } from "./Logo";
+import { EMAIL } from "./data";
 
 export function Footer() {
   return (
@@ -31,7 +32,7 @@ export function Footer() {
             <SocialIcon href="https://www.instagram.com/geonexus360" label="Instagram">
               <Instagram size={18} />
             </SocialIcon>
-            <SocialIcon href="mailto:contact@geonexus360.com" label="Email">
+            <SocialIcon href={`mailto:${EMAIL}`} label="Email">
               <Mail size={18} />
             </SocialIcon>
           </div>

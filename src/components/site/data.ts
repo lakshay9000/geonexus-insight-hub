@@ -78,7 +78,7 @@ export const shorts = [
 
 export const YOUTUBE_URL = "https://youtube.com/@geonexus360";
 export const INSTAGRAM_URL = "https://www.instagram.com/geonexus360";
-export const EMAIL = "contact@geonexus360.com";
+export const EMAIL = "connectgeonexus@gmail.com";
 
 export const breakingNews = [
   { category: "Nuclear", title: "India secures uranium agreement" },
