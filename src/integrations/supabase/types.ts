@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      youtube_cache: {
+        Row: {
+          cache_key: string
+          channel_id: string | null
+          data: Json
+          expires_at: string
+          fetched_at: string
+          id: string
+        }
+        Insert: {
+          cache_key: string
+          channel_id?: string | null
+          data?: Json
+          expires_at?: string
+          fetched_at?: string
+          id?: string
+        }
+        Update: {
+          cache_key?: string
+          channel_id?: string | null
+          data?: Json
+          expires_at?: string
+          fetched_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
