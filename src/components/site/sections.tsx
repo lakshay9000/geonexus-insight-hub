@@ -249,7 +249,7 @@ export function DevelopmentsGrid({ limit }: { limit?: number }) {
 }
 
 /* ---------- SHORTS ---------- */
-export function ShortsGrid() {
+export function ShortsGrid({ items }: { items?: YouTubeShort[] }) {
   const gradients = [
     "from-[oklch(0.32_0.12_260)] to-[oklch(0.22_0.06_260)]",
     "from-[oklch(0.35_0.15_40)] to-[oklch(0.22_0.06_260)]",
@@ -258,40 +258,65 @@ export function ShortsGrid() {
     "from-[oklch(0.36_0.13_290)] to-[oklch(0.22_0.06_260)]",
     "from-[oklch(0.4_0.16_65)] to-[oklch(0.22_0.06_260)]",
   ];
+
+  const displayItems = items ?? shorts;
+
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {shorts.map((s, i) => (
-        <a
-          key={s.title}
-          href={YOUTUBE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
-        >
-          <div className={`relative aspect-[9/16] max-h-[420px] overflow-hidden bg-gradient-to-br ${gradients[i % gradients.length]}`}>
-            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 30% 30%, oklch(0.9 0.17 90 / 0.4), transparent 50%)" }} />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-[oklch(0.16_0.06_260_/_0.7)] backdrop-blur transition-all group-hover:scale-110 group-hover:bg-[oklch(0.72_0.2_55)] group-hover:border-[oklch(0.72_0.2_55)]">
-                <Play size={22} fill="currentColor" className="text-gold group-hover:text-[oklch(0.16_0.06_260)] translate-x-0.5" />
+      {displayItems.map((s, i) => {
+        const isReal = "id" in s;
+        const url = isReal ? (s as YouTubeShort).url : YOUTUBE_URL;
+        const title = s.title;
+        const duration = isReal ? formatDuration((s as YouTubeShort).duration) : (s as { duration: string }).duration;
+        const thumbnail = isReal ? (s as YouTubeShort).thumbnail : undefined;
+        const tag = "tag" in s ? (s as { tag: string }).tag : "Shorts";
+
+        return (
+          <a
+            key={title + i}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
+          >
+            <div
+              className={`relative aspect-[9/16] max-h-[420px] overflow-hidden ${!thumbnail ? `bg-gradient-to-br ${gradients[i % gradients.length]}` : ""}`}
+              style={
+                thumbnail
+                  ? {
+                      backgroundImage: `url(${thumbnail})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }
+                  : undefined
+              }
+            >
+              {!thumbnail && (
+                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 30% 30%, oklch(0.9 0.17 90 / 0.4), transparent 50%)" }} />
+              )}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-[oklch(0.16_0.06_260_/_0.7)] backdrop-blur transition-all group-hover:scale-110 group-hover:bg-[oklch(0.72_0.2_55)] group-hover:border-[oklch(0.72_0.2_55)]">
+                  <Play size={22} fill="currentColor" className="text-gold group-hover:text-[oklch(0.16_0.06_260)] translate-x-0.5" />
+                </div>
+              </div>
+              <div className="absolute right-3 top-3 rounded bg-[oklch(0.16_0.06_260_/_0.8)] px-2 py-1 text-[10px] font-semibold text-gold-bright backdrop-blur">
+                {duration}
+              </div>
+              <div className="absolute left-3 top-3 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.7)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
+                #{tag}
               </div>
             </div>
-            <div className="absolute right-3 top-3 rounded bg-[oklch(0.16_0.06_260_/_0.8)] px-2 py-1 text-[10px] font-semibold text-gold-bright backdrop-blur">
-              {s.duration}
+            <div className="p-5">
+              <h3 className="font-serif text-base leading-snug text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
+                {title}
+              </h3>
+              <div className="mt-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-foreground/50">
+                <Youtube size={14} className="text-[oklch(0.72_0.2_55)]" /> YouTube Shorts
+              </div>
             </div>
-            <div className="absolute left-3 top-3 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.7)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
-              #{s.tag}
-            </div>
-          </div>
-          <div className="p-5">
-            <h3 className="font-serif text-base leading-snug text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
-              {s.title}
-            </h3>
-            <div className="mt-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-foreground/50">
-              <Youtube size={14} className="text-[oklch(0.72_0.2_55)]" /> YouTube Shorts
-            </div>
-          </div>
-        </a>
-      ))}
+          </a>
+        );
+      })}
     </div>
   );
 }
