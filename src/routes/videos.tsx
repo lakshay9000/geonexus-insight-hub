@@ -1,11 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { ShortsGrid } from "@/components/site/sections";
 import { YOUTUBE_URL } from "@/components/site/data";
 import { Play } from "lucide-react";
+import { latestShortsQueryOptions, formatDate } from "@/lib/youtube.functions";
 
 export const Route = createFileRoute("/videos")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(latestShortsQueryOptions()),
   component: Videos,
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-8 text-center text-red-500">
+      {error.message}
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-8 text-center text-foreground/70">Page not found.</div>
+  ),
   head: () => ({
     meta: [
       { title: "Videos — GeoNexus360 YouTube Shorts" },
@@ -19,6 +30,10 @@ export const Route = createFileRoute("/videos")({
 });
 
 function Videos() {
+  const { data } = useSuspenseQuery(latestShortsQueryOptions());
+  const shorts = data.shorts;
+  const lastUpdated = data.fetchedAt ? `Updated ${formatDate(data.fetchedAt)}` : "Latest";
+
   return (
     <PageShell>
       <PageHero
@@ -28,7 +43,7 @@ function Videos() {
       />
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm uppercase tracking-[0.3em] text-foreground/60">Latest · Placeholder Reel</p>
+          <p className="text-sm uppercase tracking-[0.3em] text-foreground/60">{lastUpdated} · {shorts.length} Shorts</p>
           <a
             href={YOUTUBE_URL}
             target="_blank"
@@ -38,7 +53,7 @@ function Videos() {
             <Play size={14} fill="currentColor" /> Open YouTube Channel
           </a>
         </div>
-        <ShortsGrid />
+        <ShortsGrid items={shorts} />
       </section>
     </PageShell>
   );
