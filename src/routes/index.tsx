@@ -61,7 +61,7 @@ function Index() {
             All Developments <ArrowRight size={14} />
           </Link>
         </div>
-        <DevelopmentsGrid limit={6} />
+        <DevelopmentsGrid limit={6} shorts={shorts} />
       </section>
 
       <section className="border-y border-navy bg-navy-surface/30">

@@ -203,47 +203,50 @@ export function SectionHeader({
 }
 
 /* ---------- DEVELOPMENTS ---------- */
-export function DevelopmentsGrid({ limit }: { limit?: number }) {
+export function DevelopmentsGrid({ limit, shorts }: { limit?: number; shorts?: YouTubeShort[] }) {
   const items = limit ? developments.slice(0, limit) : developments;
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {items.map((d) => (
-        <article
-          key={d.title}
-          className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface/60 hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
-        >
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <img
-              src={d.image}
-              alt={d.title}
-              loading="lazy"
-              width={1200}
-              height={800}
-              className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.06_260)] via-transparent to-transparent" />
-            <span className="absolute left-4 top-4 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.8)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
-              {d.category}
-            </span>
-          </div>
-          <div className="flex flex-1 flex-col p-6">
-            <h3 className="font-serif text-xl leading-snug text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
-              {d.title}
-            </h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/70">
-              {d.summary}
-            </p>
-            <a
-              href={YOUTUBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright transition-colors hover:text-[oklch(0.72_0.2_55)]"
-            >
-              <Play size={12} fill="currentColor" /> Watch Related Short
-            </a>
-          </div>
-        </article>
-      ))}
+      {items.map((d, i) => {
+        const relatedShort = shorts?.[i];
+        return (
+          <article
+            key={d.title}
+            className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface/60 hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <img
+                src={d.image}
+                alt={d.title}
+                loading="lazy"
+                width={1200}
+                height={800}
+                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.06_260)] via-transparent to-transparent" />
+              <span className="absolute left-4 top-4 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.8)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
+                {d.category}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="font-serif text-xl leading-snug text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
+                {d.title}
+              </h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/70">
+                {d.summary}
+              </p>
+              <a
+                href={relatedShort?.url ?? YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright transition-colors hover:text-[oklch(0.72_0.2_55)]"
+              >
+                <Play size={12} fill="currentColor" /> Watch Related Short
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
