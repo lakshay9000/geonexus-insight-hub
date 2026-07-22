@@ -10,7 +10,10 @@ export async function getCachedShorts() {
     .single();
 
   if (error) {
-    console.error("[youtube.server] Failed to read cache:", error);
+    // PGRST116 = no rows found; this is just a cache miss, not an error.
+    if (error.code !== "PGRST116") {
+      console.error("[youtube.server] Failed to read cache:", error);
+    }
     return null;
   }
 
