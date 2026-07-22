@@ -3,6 +3,7 @@ import { Play, ArrowRight, Youtube, Instagram, Mail } from "lucide-react";
 import heroEarth from "@/assets/hero-earth.jpg";
 import featuredShortImg from "@/assets/featured-short.jpg";
 import { developments, topics, shorts, YOUTUBE_URL, INSTAGRAM_URL, EMAIL } from "./data";
+import { formatDuration, type YouTubeShort } from "@/lib/youtube.functions";
 
 /* ---------- HERO ---------- */
 export function Hero() {
@@ -86,7 +87,27 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 /* ---------- FEATURED SHORT ---------- */
-export function FeaturedShort() {
+export function FeaturedShort({ short }: { short?: YouTubeShort }) {
+  const fallback = {
+    title: "Why the Strait of Hormuz Still Runs the World Economy",
+    description:
+      "Roughly a fifth of the world's oil sails through a 33-kilometre-wide chokepoint. In sixty seconds, we unpack why the Strait of Hormuz remains the single most consequential piece of water on the planet — and what shifting alliances in the Gulf mean for prices, sanctions and India's energy security.",
+    url: YOUTUBE_URL,
+    thumbnail: featuredShortImg,
+    duration: "PT1M4S",
+    tag: "Energy · Chokepoints",
+  };
+  const item = short
+    ? {
+        title: short.title,
+        description: short.description,
+        url: short.url,
+        thumbnail: short.thumbnail,
+        duration: formatDuration(short.duration),
+        tag: "YouTube Shorts",
+      }
+    : fallback;
+
   return (
     <section className="relative overflow-hidden border-y border-navy bg-navy-surface/20">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
@@ -97,15 +118,15 @@ export function FeaturedShort() {
         />
         <div className="grid gap-10 lg:grid-cols-5 lg:items-center">
           <a
-            href={YOUTUBE_URL}
+            href={item.url}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative col-span-3 block overflow-hidden rounded-xl border border-navy shadow-gold-glow"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
               <img
-                src={featuredShortImg}
-                alt="Featured GeoNexus360 YouTube Short thumbnail"
+                src={item.thumbnail}
+                alt={`${item.title} — GeoNexus360 YouTube Short`}
                 loading="lazy"
                 width={1600}
                 height={912}
@@ -118,24 +139,24 @@ export function FeaturedShort() {
                 </div>
               </div>
               <span className="absolute left-5 top-5 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.8)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-bright backdrop-blur">
-                Energy · Chokepoints
+                {item.tag}
               </span>
               <span className="absolute right-5 top-5 rounded bg-[oklch(0.55_0.24_25)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
-                New · 1:04
+                New · {item.duration}
               </span>
             </div>
           </a>
           <div className="col-span-2 animate-fade-up">
             <div className="text-[10px] uppercase tracking-[0.4em] text-gold-bright">Featured Short</div>
             <h3 className="mt-4 font-serif text-3xl leading-tight text-gold lg:text-4xl">
-              Why the Strait of Hormuz Still Runs the World Economy
+              {item.title}
             </h3>
-            <p className="mt-5 text-base leading-relaxed text-foreground/75">
-              Roughly a fifth of the world's oil sails through a 33-kilometre-wide chokepoint. In sixty seconds, we unpack why the Strait of Hormuz remains the single most consequential piece of water on the planet — and what shifting alliances in the Gulf mean for prices, sanctions and India's energy security.
+            <p className="mt-5 line-clamp-6 text-base leading-relaxed text-foreground/75">
+              {item.description}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href={YOUTUBE_URL}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-6 py-3 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
