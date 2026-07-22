@@ -1,7 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
+import { queryOptions } from "@tanstack/react-query";
 
 const YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3";
 const CHANNEL_HANDLE = "GeoNexus360";
+
+export const latestShortsQueryOptions = () =>
+  queryOptions({
+    queryKey: ["youtube", "latest-shorts"],
+    queryFn: () => getLatestShorts(),
+    staleTime: 15 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
+  });
 
 export type YouTubeShort = {
   id: string;
