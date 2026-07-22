@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/site/PageShell";
 import {
   Hero,
@@ -12,13 +13,23 @@ import {
 } from "@/components/site/sections";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { latestShortsQueryOptions } from "@/lib/youtube.functions";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(latestShortsQueryOptions()),
   component: Index,
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-8 text-center text-red-500">
+      {error.message}
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-8 text-center text-foreground/70">Page not found.</div>
+  ),
   head: () => ({
     meta: [
       { title: "GeoNexus360 — Understanding Global Power, Economics & Strategy" },
-      { name: "description", content: "Concise, data-driven YouTube Shorts explaining geopolitics, defence, global trade, energy security, critical minerals, semiconductors, AI and India's strategic interests." },
+      { name: "description", content: "Concise, data-driven YouTube Shorts explaining geopolitics, international relations, defence, global trade, energy security, critical minerals, semiconductors and India's strategic interests." },
       { property: "og:title", content: "GeoNexus360 — Understanding Global Power, Economics & Strategy" },
       { property: "og:description", content: "Independent digital media platform decoding geopolitics and strategy through visual explainers." },
       { property: "og:url", content: "/" },
@@ -28,11 +39,16 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { data } = useSuspenseQuery(latestShortsQueryOptions());
+  const shorts = data.shorts;
+  const featuredShort = shorts[0];
+  const latestShorts = shorts.slice(1, 7);
+
   return (
     <PageShell>
       <Hero />
 
-      <FeaturedShort />
+      <FeaturedShort short={featuredShort} />
 
       <section id="developments" className="mx-auto max-w-7xl px-6 py-28 lg:px-10 lg:py-36">
         <div className="flex items-end justify-between gap-6">
@@ -45,7 +61,7 @@ function Index() {
             All Developments <ArrowRight size={14} />
           </Link>
         </div>
-        <DevelopmentsGrid limit={6} />
+        <DevelopmentsGrid limit={6} shorts={shorts} />
       </section>
 
       <section className="border-y border-navy bg-navy-surface/30">
@@ -59,7 +75,7 @@ function Index() {
               All Videos <ArrowRight size={14} />
             </Link>
           </div>
-          <ShortsGrid />
+          <ShortsGrid items={latestShorts} />
         </div>
       </section>
 
