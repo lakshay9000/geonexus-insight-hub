@@ -105,7 +105,11 @@ export const getLatestShorts = createServerFn({ method: "GET" }).handler(async (
 
     const seen = new Set<string>();
     const parsedShorts: YouTubeShort[] = detailItems
-      .filter((video) => parseDuration(video.contentDetails?.duration ?? "") <= 60)
+      // YouTube Shorts are up to 3 minutes (180s) as of the 2024 spec update.
+      .filter((video) => {
+        const d = parseDuration(video.contentDetails?.duration ?? "");
+        return d > 0 && d <= 180;
+      })
       .filter((video) => {
         if (seen.has(video.id)) return false;
         seen.add(video.id);
