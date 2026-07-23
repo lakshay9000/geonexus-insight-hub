@@ -44,38 +44,47 @@ export const getLatestShorts = createServerFn({ method: "GET" }).handler(async (
   try {
     let channelId = cached?.channel_id;
 
-    if (!channelId) {
-      const resolveUrl = `${YOUTUBE_API_BASE}/channels?part=contentDetails&forHandle=${CHANNEL_HANDLE}&maxResults=1&key=${apiKey}`;
-      const resolveRes = await fetch(resolveUrl);
-      if (!resolveRes.ok) throw new Error(`Channel resolve failed: ${resolveRes.status}`);
-      const resolveData = await resolveRes.json();
-      const channel = resolveData.items?.[0];
-      if (!channel?.id) throw new Error("Channel not found for handle @GeoNexus360");
-      channelId = channel.id as string;
-    }
+    // Resolve channel + uploads playlist id (cached channel_id may be either).
+    // We always need the uploads playlist, so fetch contentDetails.
+    const resolveUrl = channelId
+      ? `${YOUTUBE_API_BASE}/channels?part=contentDetails&id=${channelId}&key=${apiKey}`
+      : `${YOUTUBE_API_BASE}/channels?part=contentDetails&forHandle=${CHANNEL_HANDLE}&maxResults=1&key=${apiKey}`;
+    const resolveRes = await fetch(resolveUrl);
+    if (!resolveRes.ok) throw new Error(`Channel resolve failed: ${resolveRes.status}`);
+    const resolveData = await resolveRes.json();
+    const channel = resolveData.items?.[0];
+    if (!channel?.id) throw new Error("Channel not found for handle @GeoNexus360");
+    channelId = channel.id as string;
+    const uploadsPlaylistId: string | undefined =
+      channel.contentDetails?.relatedPlaylists?.uploads;
+    if (!uploadsPlaylistId) throw new Error("Uploads playlist not found for channel");
 
-    // Search the channel for short-form videos (YouTube's "short" filter returns < 4 min videos).
-    const searchUrl = `${YOUTUBE_API_BASE}/search?part=snippet&channelId=${channelId}&order=date&type=video&videoDuration=short&maxResults=50&key=${apiKey}`;
-    const searchRes = await fetch(searchUrl);
-    if (!searchRes.ok) throw new Error(`Search failed: ${searchRes.status}`);
-    const searchData = await searchRes.json();
-    const items = (searchData.items ?? []) as Array<{
-      id?: { videoId?: string };
-    }>;
+    // Paginate the uploads playlist to collect ALL video ids.
+    const allVideoIds: string[] = [];
+    let pageToken: string | undefined = undefined;
+    let safety = 0;
+    do {
+      const url = `${YOUTUBE_API_BASE}/playlistItems?part=contentDetails&playlistId=${uploadsPlaylistId}&maxResults=50${pageToken ? `&pageToken=${pageToken}` : ""}&key=${apiKey}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`playlistItems failed: ${res.status}`);
+      const json = (await res.json()) as {
+        items?: Array<{ contentDetails?: { videoId?: string } }>;
+        nextPageToken?: string;
+      };
+      for (const item of json.items ?? []) {
+        const vid = item.contentDetails?.videoId;
+        if (typeof vid === "string") allVideoIds.push(vid);
+      }
+      pageToken = json.nextPageToken;
+      safety++;
+    } while (pageToken && safety < 40);
 
-    if (items.length === 0) throw new Error("No short-form videos found in channel");
+    // Dedupe ids.
+    const uniqueIds = Array.from(new Set(allVideoIds));
+    if (uniqueIds.length === 0) throw new Error("No uploads found in channel");
 
-    const videoIds = items
-      .map((item) => item.id?.videoId)
-      .filter((id): id is string => typeof id === "string")
-      .join(",");
-
-    const detailsUrl = `${YOUTUBE_API_BASE}/videos?part=snippet,contentDetails&id=${videoIds}&key=${apiKey}`;
-    const detailsRes = await fetch(detailsUrl);
-    if (!detailsRes.ok) throw new Error(`Video details failed: ${detailsRes.status}`);
-    const detailsData = await detailsRes.json();
-
-    const parsedShorts: YouTubeShort[] = ((detailsData.items ?? []) as Array<{
+    // Fetch details in batches of 50.
+    const detailItems: Array<{
       id: string;
       snippet?: {
         title?: string;
@@ -84,8 +93,28 @@ export const getLatestShorts = createServerFn({ method: "GET" }).handler(async (
         thumbnails?: Record<string, { url: string }>;
       };
       contentDetails?: { duration?: string };
-    }>)
-      .filter((video) => parseDuration(video.contentDetails?.duration ?? "") <= 60)
+    }> = [];
+    for (let i = 0; i < uniqueIds.length; i += 50) {
+      const batch = uniqueIds.slice(i, i + 50).join(",");
+      const detailsUrl = `${YOUTUBE_API_BASE}/videos?part=snippet,contentDetails&id=${batch}&key=${apiKey}`;
+      const detailsRes = await fetch(detailsUrl);
+      if (!detailsRes.ok) throw new Error(`Video details failed: ${detailsRes.status}`);
+      const detailsData = await detailsRes.json();
+      detailItems.push(...(detailsData.items ?? []));
+    }
+
+    const seen = new Set<string>();
+    const parsedShorts: YouTubeShort[] = detailItems
+      // YouTube Shorts are up to 3 minutes (180s) as of the 2024 spec update.
+      .filter((video) => {
+        const d = parseDuration(video.contentDetails?.duration ?? "");
+        return d > 0 && d <= 180;
+      })
+      .filter((video) => {
+        if (seen.has(video.id)) return false;
+        seen.add(video.id);
+        return true;
+      })
       .map((video) => {
         const thumbs = video.snippet?.thumbnails ?? {};
         const thumb =
@@ -99,7 +128,8 @@ export const getLatestShorts = createServerFn({ method: "GET" }).handler(async (
           duration: video.contentDetails?.duration ?? "",
           url: `https://youtube.com/shorts/${video.id}`,
         };
-      });
+      })
+      .sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
 
     if (parsedShorts.length === 0) throw new Error("No videos matched Shorts duration filter");
 
