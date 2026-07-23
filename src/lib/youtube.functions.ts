@@ -67,8 +67,11 @@ export const getLatestShorts = createServerFn({ method: "GET" }).handler(async (
       const url = `${YOUTUBE_API_BASE}/playlistItems?part=contentDetails&playlistId=${uploadsPlaylistId}&maxResults=50${pageToken ? `&pageToken=${pageToken}` : ""}&key=${apiKey}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`playlistItems failed: ${res.status}`);
-      const json = await res.json();
-      for (const item of (json.items ?? []) as Array<{ contentDetails?: { videoId?: string } }>) {
+      const json = (await res.json()) as {
+        items?: Array<{ contentDetails?: { videoId?: string } }>;
+        nextPageToken?: string;
+      };
+      for (const item of json.items ?? []) {
         const vid = item.contentDetails?.videoId;
         if (typeof vid === "string") allVideoIds.push(vid);
       }
