@@ -64,12 +64,6 @@ export function Hero() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <div className="font-serif text-2xl text-gold-bright">{value}</div>
-      <div className="mt-1 text-[10px] uppercase tracking-[0.25em] text-foreground/50">{label}</div>
-    </div>
   );
 }
 
