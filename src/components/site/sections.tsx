@@ -19,8 +19,8 @@ export function Hero() {
           className="absolute right-[-15%] top-1/2 h-[130%] w-auto -translate-y-1/2 max-w-none opacity-90 lg:right-[-8%] lg:h-[120%] animate-float"
           style={{ filter: "drop-shadow(0 0 120px oklch(0.55 0.18 55 / 0.35))" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.06_260)] via-[oklch(0.16_0.06_260_/_0.85)] to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.6)] via-transparent to-[oklch(0.16_0.06_260)]" />
+        <div className="absolute inset-0 bg-[oklch(0.16_0.06_260_/_0.55)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.75)] via-[oklch(0.16_0.06_260_/_0.55)] to-[oklch(0.16_0.06_260)]" />
       </div>
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
@@ -30,41 +30,33 @@ export function Hero() {
           backgroundSize: "400px 400px",
         }}
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-24 lg:grid-cols-12 lg:px-10 lg:py-40">
-        <div className="animate-fade-up lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-navy bg-navy-surface/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-gold-bright">
-            <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.72_0.2_55)] animate-pulse" />
-            Independent · Data-Driven · Visual
-          </div>
-          <h1 className="mt-6 font-anton leading-[1.02] tracking-tight text-[2.9rem] text-gold sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem]">
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 py-32 text-center lg:px-10 lg:py-48">
+        <div className="animate-fade-up flex w-full flex-col items-center">
+          <h1 className="font-anton tracking-[0.02em] text-[1.75rem] sm:text-[2rem] lg:text-[2.5rem] gradient-gold-text">
             GeoNexus360
           </h1>
-          <h2 className="mt-4 font-display text-2xl leading-tight text-gold sm:text-3xl lg:text-4xl">
+          <div className="mt-3 h-px w-16 bg-[oklch(0.82_0.15_85_/_0.5)]" />
+          <h2 className="mt-14 font-serif font-medium text-gold leading-[1.15] tracking-[-0.015em] text-[2.75rem] sm:text-[4rem] lg:text-[5.5rem] xl:text-[6.25rem] max-w-5xl">
             Making Sense of World Headlines
           </h2>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/85">
+          <p className="mt-14 max-w-[650px] text-[1.15rem] leading-[1.75] text-foreground/80">
             GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-5">
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-7 py-3.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-8 py-3.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
             >
               <Play size={16} fill="currentColor" /> Watch on YouTube
             </a>
             <Link
               to="/topics"
-              className="group inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.5)] bg-transparent px-7 py-3.5 text-sm font-semibold text-gold-bright transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:bg-[oklch(0.72_0.2_55_/_0.08)]"
+              className="group inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.5)] bg-transparent px-8 py-3.5 text-sm font-semibold text-gold-bright transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:bg-[oklch(0.72_0.2_55_/_0.08)]"
             >
               Explore Topics <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
-          </div>
-          <div className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-navy pt-6">
-            <Stat label="Topics" value="14+" />
-            <Stat label="Shorts / Month" value="Daily" />
-            <Stat label="Regions" value="Global" />
           </div>
         </div>
       </div>
