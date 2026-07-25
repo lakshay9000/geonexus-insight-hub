@@ -36,19 +36,14 @@ export function Hero() {
             <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.72_0.2_55)] animate-pulse" />
             Independent · Data-Driven · Visual
           </div>
-          <h1 className="mt-6 font-serif leading-[1.02] tracking-tight text-[2.9rem] sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem]">
-            <span className="text-gold">Understanding</span>{" "}
-            <span className="gradient-gold-text">Global Power,</span>{" "}
-            <br className="hidden sm:block" />
-            <span className="text-gold">Economics</span>{" "}
-            <span className="text-foreground/90">&</span>{" "}
-            <span className="gradient-gold-text">Strategy</span>
+          <h1 className="mt-6 font-anton leading-[1.02] tracking-tight text-[2.9rem] text-gold sm:text-6xl lg:text-[4.6rem] xl:text-[5.2rem]">
+            GeoNexus360
           </h1>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/80 lg:text-lg">
-            GeoNexus360 creates concise, data-driven YouTube Shorts explaining
-            geopolitics, international relations, defence, global trade, energy
-            security, critical minerals, semiconductors and India's strategic
-            interests.
+          <h2 className="mt-4 font-display text-2xl leading-tight text-gold sm:text-3xl lg:text-4xl">
+            Making Sense of World Headlines
+          </h2>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/85">
+            GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
