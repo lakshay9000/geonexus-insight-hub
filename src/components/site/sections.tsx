@@ -8,7 +8,7 @@ import { formatDuration, type YouTubeShort } from "@/lib/youtube.functions";
 /* ---------- HERO ---------- */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden">
       {/* Realistic Earth as hero backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <img
@@ -16,30 +16,26 @@ export function Hero() {
           alt="Illuminated Earth showing Asia, Europe and Indo-Pacific trade routes"
           width={1280}
           height={1280}
-          className="absolute right-[-15%] top-1/2 h-[130%] w-auto -translate-y-1/2 max-w-none opacity-90 lg:right-[-8%] lg:h-[120%] animate-float"
+          className="absolute right-[-15%] top-1/2 h-[130%] w-auto -translate-y-1/2 max-w-none opacity-80 lg:right-[-8%] lg:h-[120%] animate-float"
           style={{ filter: "drop-shadow(0 0 120px oklch(0.55 0.18 55 / 0.35))" }}
         />
-        <div className="absolute inset-0 bg-[oklch(0.16_0.06_260_/_0.55)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.75)] via-[oklch(0.16_0.06_260_/_0.55)] to-[oklch(0.16_0.06_260)]" />
+        <div className="absolute inset-0 bg-[oklch(0.16_0.06_260_/_0.65)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.85)] via-[oklch(0.16_0.06_260_/_0.65)] to-[oklch(0.16_0.06_260_/_0.95)]" />
       </div>
       <div
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-25"
         style={{
           backgroundImage:
             "radial-gradient(1px 1px at 20% 30%, white, transparent), radial-gradient(1px 1px at 70% 60%, white, transparent), radial-gradient(1px 1px at 40% 80%, white, transparent), radial-gradient(1px 1px at 85% 20%, white, transparent), radial-gradient(1px 1px at 10% 70%, white, transparent)",
           backgroundSize: "400px 400px",
         }}
       />
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 py-32 text-center lg:px-10 lg:py-48">
+      <div className="relative mx-auto flex w-full max-w-[700px] flex-col items-center px-6 py-28 text-center lg:px-10">
         <div className="animate-fade-up flex w-full flex-col items-center">
-          <h1 className="font-anton tracking-[0.02em] text-[1.75rem] sm:text-[2rem] lg:text-[2.5rem] gradient-gold-text">
-            GeoNexus360
-          </h1>
-          <div className="mt-3 h-px w-16 bg-[oklch(0.82_0.15_85_/_0.5)]" />
-          <h2 className="mt-14 font-serif font-medium text-gold leading-[1.15] tracking-[-0.015em] text-[2.75rem] sm:text-[4rem] lg:text-[5.5rem] xl:text-[6.25rem] max-w-5xl">
+          <h1 className="font-serif font-medium text-gold leading-[1.12] tracking-[-0.02em] text-[2.25rem] sm:text-[3rem] lg:text-[4rem] xl:text-[4.5rem]">
             Making Sense of World Headlines
-          </h2>
-          <p className="mt-14 max-w-[650px] text-[1.15rem] leading-[1.75] text-foreground/80">
+          </h1>
+          <p className="mt-6 max-w-[600px] text-[1.2rem] leading-[1.8] text-foreground/80 sm:text-[1.35rem]">
             GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
           <div className="mt-16 flex flex-wrap items-center justify-center gap-5">
