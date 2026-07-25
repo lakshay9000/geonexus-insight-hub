@@ -64,9 +64,6 @@ export function Hero() {
   );
 }
 
-  );
-}
-
 /* ---------- FEATURED SHORT ---------- */
 export function FeaturedShort({ short }: { short?: YouTubeShort }) {
   const fallback = {
