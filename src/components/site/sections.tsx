@@ -8,53 +8,89 @@ import { formatDuration, type YouTubeShort } from "@/lib/youtube.functions";
 /* ---------- HERO ---------- */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden">
-      {/* Realistic Earth as hero backdrop */}
-      <div className="pointer-events-none absolute inset-0">
-        <img
-          src={heroEarth}
-          alt="Illuminated Earth showing Asia, Europe and Indo-Pacific trade routes"
-          width={1280}
-          height={1280}
-          className="absolute right-[-15%] top-1/2 h-[130%] w-auto -translate-y-1/2 max-w-none opacity-80 lg:right-[-8%] lg:h-[120%] animate-float"
-          style={{ filter: "drop-shadow(0 0 120px oklch(0.55 0.18 55 / 0.35))" }}
-        />
-        <div className="absolute inset-0 bg-[oklch(0.16_0.06_260_/_0.65)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.16_0.06_260_/_0.85)] via-[oklch(0.16_0.06_260_/_0.65)] to-[oklch(0.16_0.06_260_/_0.95)]" />
-      </div>
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden">
+      {/* Layer 1 — deep navy-black gradient */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_45%,oklch(0.24_0.06_265_/_0.9),transparent_60%),linear-gradient(180deg,var(--navy-deep),oklch(0.115_0.02_265))]" />
+      {/* Layer 2 — extremely subtle grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-25"
+        className="pointer-events-none absolute inset-0 opacity-[0.055]"
         style={{
           backgroundImage:
-            "radial-gradient(1px 1px at 20% 30%, white, transparent), radial-gradient(1px 1px at 70% 60%, white, transparent), radial-gradient(1px 1px at 40% 80%, white, transparent), radial-gradient(1px 1px at 85% 20%, white, transparent), radial-gradient(1px 1px at 10% 70%, white, transparent)",
-          backgroundSize: "400px 400px",
+            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+          backgroundSize: "88px 88px",
+          maskImage: "radial-gradient(120% 80% at 50% 40%, black, transparent 75%)",
         }}
       />
-      <div className="relative mx-auto flex w-full max-w-[700px] flex-col items-center px-6 py-28 text-center lg:px-10">
-        <div className="animate-fade-up flex w-full flex-col items-center">
-          <h1 className="font-serif font-medium text-gold leading-[1.12] tracking-[-0.02em] text-[2.25rem] sm:text-[3rem] lg:text-[4rem] xl:text-[4.5rem]">
+      {/* Layer 3 — stars */}
+      <div
+        className="pointer-events-none absolute inset-0 animate-drift opacity-30"
+        style={{
+          backgroundImage:
+            "radial-gradient(1px 1px at 20% 30%, white, transparent), radial-gradient(1px 1px at 70% 60%, white, transparent), radial-gradient(1px 1px at 40% 80%, white, transparent), radial-gradient(1.2px 1.2px at 85% 20%, white, transparent), radial-gradient(1px 1px at 10% 70%, white, transparent)",
+          backgroundSize: "420px 420px",
+        }}
+      />
+
+      {/* Earth — right column on desktop, behind content on mobile */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[52%] lg:justify-end">
+        <div className="relative aspect-square w-[135%] max-w-none opacity-25 sm:w-[110%] lg:w-[104%] lg:opacity-100">
+          {/* atmospheric blue glow */}
+          <div className="absolute inset-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,oklch(0.55_0.24_265_/_0.35),transparent_65%)] blur-3xl" />
+          <img
+            src={heroEarth}
+            alt="Illuminated Earth showing Asia, Europe and Indo-Pacific trade routes"
+            width={1280}
+            height={1280}
+            className="animate-rotate-slow relative h-full w-full rounded-full object-cover"
+            style={{ filter: "drop-shadow(0 0 140px oklch(0.55 0.24 265 / 0.35))" }}
+          />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,transparent_45%,oklch(0.135_0.022_265_/_0.85)_78%)]" />
+        </div>
+      </div>
+      {/* readability veil */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.135_0.022_265_/_0.95)_0%,oklch(0.135_0.022_265_/_0.75)_45%,transparent_85%)]" />
+
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-16 px-6 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-10 lg:py-32">
+        <div className="flex flex-col items-start text-left">
+          <span
+            className="animate-fade-up font-anton gradient-gold-text text-[1.35rem] uppercase tracking-[0.28em] sm:text-[1.6rem]"
+            style={{ animationDelay: "60ms" }}
+          >
+            GeoNexus360
+          </span>
+          <h1
+            className="animate-fade-up mt-8 font-serif font-medium text-gold leading-[1.14] tracking-[-0.02em] text-[2.5rem] sm:text-[3.25rem] lg:text-[3.75rem] xl:text-[4.25rem]"
+            style={{ animationDelay: "160ms" }}
+          >
             Making Sense of World Headlines
           </h1>
-          <p className="mt-6 max-w-[600px] text-[1.2rem] leading-[1.8] text-foreground/80 sm:text-[1.35rem]">
+          <p
+            className="animate-fade-up mt-8 max-w-[560px] text-[1.25rem] leading-[1.75] text-white sm:text-[1.375rem]"
+            style={{ animationDelay: "280ms" }}
+          >
             GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-5">
+          <div
+            className="animate-fade-up mt-12 flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
+            style={{ animationDelay: "400ms" }}
+          >
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.82_0.15_85_/_0.55)] bg-gradient-to-b from-[oklch(0.9_0.16_88)] via-[oklch(0.82_0.15_85)] to-[oklch(0.62_0.13_70)] px-8 py-3.5 text-sm font-semibold text-[oklch(0.16_0.06_260)] shadow-[0_15px_45px_-15px_oklch(0.82_0.15_85_/_0.7)] transition-all hover:brightness-110 hover:scale-[1.04]"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[oklch(0.762_0.128_86_/_0.6)] bg-gradient-to-b from-[oklch(0.86_0.15_90)] via-[oklch(0.762_0.128_86)] to-[oklch(0.6_0.11_75)] px-8 py-4 text-sm font-semibold tracking-wide text-[oklch(0.135_0.022_265)] shadow-[0_18px_50px_-18px_oklch(0.762_0.128_86_/_0.75)] transition-all duration-500 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
             >
-              <Play size={16} fill="currentColor" /> Watch on YouTube
+              <Play size={15} fill="currentColor" /> Watch on YouTube
             </a>
             <Link
               to="/topics"
-              className="group inline-flex items-center gap-2 rounded-full border border-[oklch(0.82_0.15_85_/_0.5)] bg-transparent px-8 py-3.5 text-sm font-semibold text-gold-bright transition-all hover:border-[oklch(0.72_0.2_55)] hover:text-[oklch(0.72_0.2_55)] hover:bg-[oklch(0.72_0.2_55_/_0.08)]"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[oklch(0.762_0.128_86_/_0.55)] bg-transparent px-8 py-4 text-sm font-semibold tracking-wide text-gold transition-all duration-500 hover:-translate-y-0.5 hover:border-gold hover:bg-[oklch(0.762_0.128_86_/_0.08)] sm:w-auto"
             >
-              Explore Topics <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              Explore Topics <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
+        <div className="hidden lg:block" aria-hidden />
       </div>
     </section>
   );
