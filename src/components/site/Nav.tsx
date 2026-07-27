@@ -29,13 +29,13 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-700 ${
         scrolled
-          ? "backdrop-blur-xl bg-navy-deep/80 border-b border-navy"
-          : "bg-transparent"
+          ? "border-[oklch(0.762_0.128_86_/_0.22)] bg-[oklch(0.135_0.022_265_/_0.72)] backdrop-blur-2xl shadow-[0_18px_50px_-30px_oklch(0_0_0_/_0.9)]"
+          : "border-transparent bg-[oklch(0.135_0.022_265_/_0.35)] backdrop-blur-xl"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 lg:px-10">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-6 py-3.5 lg:px-10">
         <Link
           to="/"
           className="flex items-center gap-4 group shrink-0"
@@ -56,12 +56,12 @@ export function Nav() {
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-0.5">
+        <nav className="hidden xl:flex items-center gap-1">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="relative px-2.5 py-2 text-[12.5px] font-medium text-foreground/80 whitespace-nowrap transition-colors hover:text-[oklch(0.72_0.2_55)]"
+              className="relative px-3 py-2 text-[12.5px] font-medium tracking-wide text-white/75 whitespace-nowrap transition-colors duration-300 hover:text-gold"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
@@ -106,18 +106,18 @@ export function Nav() {
         </div>
       )}
 
-      {/* Breaking news ticker */}
-      <div className="border-t border-navy/70 bg-navy-deep/70 backdrop-blur">
-        <div className="mx-auto flex max-w-[100vw] items-center gap-4 overflow-hidden px-4 py-1.5">
-          <span className="flex shrink-0 items-center gap-1.5 rounded-sm bg-[oklch(0.55_0.24_25)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white">
-            <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" /> 🔴 Breaking
+      {/* Breaking news ticker — Bloomberg terminal style */}
+      <div className="border-t border-[oklch(0.762_0.128_86_/_0.18)] bg-[oklch(0.11_0.02_265_/_0.85)] backdrop-blur">
+        <div className="mx-auto flex max-w-[100vw] items-center gap-3 overflow-hidden px-4 py-1">
+          <span className="flex shrink-0 items-center gap-1.5 border-r border-[oklch(0.762_0.128_86_/_0.25)] pr-3 text-[9.5px] font-semibold uppercase tracking-[0.32em] text-[oklch(0.65_0.24_25)]">
+            <span className="h-1 w-1 animate-pulse rounded-full bg-[oklch(0.65_0.24_25)]" /> Breaking
           </span>
           <div className="relative flex-1 overflow-hidden">
-            <div className="flex animate-ticker gap-10 whitespace-nowrap text-[11.5px] text-foreground/80">
+            <div className="flex animate-ticker gap-12 whitespace-nowrap text-[11px] tracking-wide text-white/70">
               {[...breakingNews, ...breakingNews].map((d, i) => (
-                <span key={i} className="flex items-center gap-3">
-                  <span className="text-[oklch(0.72_0.2_55)]">▸</span>
-                  <span className="text-gold-bright font-semibold uppercase tracking-wider text-[10px]">{d.category}</span>
+                <span key={i} className="flex items-center gap-2.5">
+                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-gold">{d.category}</span>
+                  <span className="text-white/25">/</span>
                   <span>{d.title}</span>
                 </span>
               ))}
