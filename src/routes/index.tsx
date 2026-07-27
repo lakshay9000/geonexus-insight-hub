@@ -50,7 +50,7 @@ function Index() {
 
       <FeaturedShort short={featuredShort} />
 
-      <section id="developments" className="mx-auto max-w-7xl px-6 py-28 lg:px-10 lg:py-36">
+      <section id="developments" className="mx-auto max-w-[1280px] px-6 py-32 lg:px-10 lg:py-44">
         <div className="flex items-end justify-between gap-6">
           <SectionHeader
             eyebrow="Global Developments"
@@ -65,7 +65,7 @@ function Index() {
       </section>
 
       <section className="border-y border-navy bg-navy-surface/30">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
           <div className="flex items-end justify-between gap-6">
             <SectionHeader
               eyebrow="Latest YouTube Shorts"
@@ -79,7 +79,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="topics" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <section id="topics" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
         <SectionHeader
           eyebrow="Explore Topics"
           title="The forces reshaping the 21st century."
@@ -89,12 +89,12 @@ function Index() {
       </section>
 
       <section id="about" className="border-y border-navy bg-navy-surface/30">
-        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
           <AboutSummary />
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <section id="contact" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
         <SectionHeader
           eyebrow="Contact"
           title="Follow, subscribe, get in touch."

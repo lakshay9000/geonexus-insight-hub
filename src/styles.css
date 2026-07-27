@@ -65,6 +65,7 @@
   --color-navy-deep: var(--navy-deep);
   --color-navy-surface: var(--navy-surface);
   --color-navy-border: var(--navy-border);
+  --color-accent-blue: var(--accent-blue);
   --font-display: "Cinzel", "Playfair Display", Georgia, serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -75,15 +76,16 @@
   --radius: 0.5rem;
 
   /* Brand palette derived from GeoNexus360 logo */
-  --navy-deep: oklch(0.16 0.06 260);        /* deep navy background */
-  --navy-surface: oklch(0.22 0.06 260);      /* card/surface */
-  --navy-border: oklch(0.32 0.05 260);
-  --gold: oklch(0.82 0.15 85);               /* warm gold headings */
-  --gold-bright: oklch(0.9 0.17 90);         /* bright gold accents */
+  --navy-deep: oklch(0.135 0.022 265);       /* #06080F deep navy-black */
+  --navy-surface: oklch(0.2 0.03 265);       /* card/surface */
+  --navy-border: oklch(0.3 0.03 265);
+  --gold: oklch(0.762 0.128 86);             /* #D4AF37 primary gold */
+  --gold-bright: oklch(0.86 0.15 90);        /* bright gold accents */
   --orange-accent: oklch(0.72 0.2 55);       /* orange hover */
+  --accent-blue: oklch(0.55 0.24 265);       /* #2D5FFF accent */
 
   --background: var(--navy-deep);
-  --foreground: oklch(0.98 0.005 260);
+  --foreground: oklch(1 0 0);
   --card: var(--navy-surface);
   --card-foreground: oklch(0.98 0.005 260);
   --popover: var(--navy-surface);
@@ -92,8 +94,8 @@
   --primary-foreground: var(--navy-deep);
   --secondary: oklch(0.28 0.05 260);
   --secondary-foreground: oklch(0.98 0.005 260);
-  --muted: oklch(0.26 0.04 260);
-  --muted-foreground: oklch(0.75 0.02 260);
+  --muted: oklch(0.24 0.03 265);
+  --muted-foreground: oklch(0.71 0 0);
   --accent: var(--orange-accent);
   --accent-foreground: var(--navy-deep);
   --destructive: oklch(0.65 0.22 25);
@@ -226,8 +228,29 @@
   0%, 100% { transform: translateY(-50%) translateX(0); }
   50% { transform: translateY(calc(-50% - 12px)) translateX(-6px); }
 }
+@keyframes earth-spin {
+  from { background-position: 0 center; }
+  to { background-position: -1000px center; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(-14px,-22px,0); }
+}
+@keyframes breathe {
+  0%, 100% { opacity: .45; transform: scale(1); }
+  50% { opacity: .75; transform: scale(1.04); }
+}
 
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-fade-up { animation: fade-up 900ms cubic-bezier(.2,.8,.2,1) both; }
 .animate-ticker { animation: ticker 60s linear infinite; }
 .animate-float { animation: float 14s ease-in-out infinite; }
+.animate-drift { animation: drift 26s ease-in-out infinite; }
+.animate-breathe { animation: breathe 9s ease-in-out infinite; }
+.animate-rotate-slow { animation: spin-slow 120s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-drift, .animate-breathe, .animate-rotate-slow, .animate-ticker {
+    animation: none !important;
+  }
+}
