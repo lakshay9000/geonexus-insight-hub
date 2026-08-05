@@ -56,7 +56,7 @@ export function Nav() {
             <Link
               key={l.to}
               to={l.to}
-              className="relative px-4 py-2 text-[11.5px] font-normal uppercase tracking-[0.16em] text-white/65 whitespace-nowrap transition-colors duration-500 ease-out hover:text-gold after:absolute after:bottom-0.5 after:left-4 after:right-4 after:h-px after:origin-left after:scale-x-0 after:bg-gold/70 after:transition-transform after:duration-500 hover:after:scale-x-100"
+              className="relative px-2.5 py-2 text-[10.5px] font-normal uppercase tracking-[0.14em] text-white/65 whitespace-nowrap transition-colors duration-500 ease-out hover:text-gold after:absolute after:bottom-0.5 after:left-2.5 after:right-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold/70 after:transition-transform after:duration-500 hover:after:scale-x-100"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
