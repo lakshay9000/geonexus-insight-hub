@@ -243,11 +243,11 @@
 
 .animate-spin-slow { animation: spin-slow 60s linear infinite; }
 .animate-fade-up { animation: fade-up 900ms cubic-bezier(.2,.8,.2,1) both; }
-.animate-ticker { animation: ticker 60s linear infinite; }
+.animate-ticker { animation: ticker 90s linear infinite; will-change: transform; }
 .animate-float { animation: float 14s ease-in-out infinite; }
 .animate-drift { animation: drift 26s ease-in-out infinite; }
 .animate-breathe { animation: breathe 9s ease-in-out infinite; }
-.animate-rotate-slow { animation: spin-slow 120s linear infinite; }
+.animate-rotate-slow { animation: spin-slow 320s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float, .animate-drift, .animate-breathe, .animate-rotate-slow, .animate-ticker {

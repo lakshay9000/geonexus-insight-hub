@@ -10,6 +10,7 @@ import {
   AboutSummary,
   ContactBlock,
   FeaturedShort,
+  CredibilityStrip,
 } from "@/components/site/sections";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -47,6 +48,8 @@ function Index() {
   return (
     <PageShell>
       <Hero />
+
+      <CredibilityStrip />
 
       <FeaturedShort short={featuredShort} />
 

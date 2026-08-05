@@ -8,12 +8,14 @@ import { formatDuration, type YouTubeShort } from "@/lib/youtube.functions";
 /* ---------- HERO ---------- */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden">
+    <section className="relative flex min-h-[94vh] items-center overflow-hidden">
       {/* Layer 1 — deep navy-black gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_45%,oklch(0.24_0.06_265_/_0.9),transparent_60%),linear-gradient(180deg,var(--navy-deep),oklch(0.115_0.02_265))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_76%_52%,oklch(0.235_0.058_265_/_0.92),transparent_62%),linear-gradient(180deg,oklch(0.14_0.024_265),oklch(0.085_0.014_265)_70%,oklch(0.06_0.01_265))]" />
+      {/* Layer 1b — subtle vignette */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(100%_100%_at_50%_50%,transparent_45%,oklch(0.04_0.008_265_/_0.55)_100%)]" />
       {/* Layer 2 — extremely subtle grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.055]"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
             "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
@@ -23,7 +25,7 @@ export function Hero() {
       />
       {/* Layer 3 — stars */}
       <div
-        className="pointer-events-none absolute inset-0 animate-drift opacity-30"
+        className="pointer-events-none absolute inset-0 animate-drift opacity-[0.18]"
         style={{
           backgroundImage:
             "radial-gradient(1px 1px at 20% 30%, white, transparent), radial-gradient(1px 1px at 70% 60%, white, transparent), radial-gradient(1px 1px at 40% 80%, white, transparent), radial-gradient(1.2px 1.2px at 85% 20%, white, transparent), radial-gradient(1px 1px at 10% 70%, white, transparent)",
@@ -32,25 +34,25 @@ export function Hero() {
       />
 
       {/* Earth — right column on desktop, behind content on mobile */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[52%] lg:justify-end">
-        <div className="relative aspect-square w-[135%] max-w-none opacity-25 sm:w-[110%] lg:w-[104%] lg:opacity-100">
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[56%] lg:translate-x-[4%] lg:translate-y-[6%] lg:justify-end">
+        <div className="relative aspect-square w-[150%] max-w-none opacity-[0.22] sm:w-[124%] lg:w-[120%] lg:opacity-100">
           {/* atmospheric blue glow */}
-          <div className="absolute inset-[8%] animate-breathe rounded-full bg-[radial-gradient(circle,oklch(0.55_0.24_265_/_0.35),transparent_65%)] blur-3xl" />
+          <div className="absolute inset-[6%] animate-breathe rounded-full bg-[radial-gradient(circle,oklch(0.55_0.24_265_/_0.42),transparent_66%)] blur-3xl" />
           <img
             src={heroEarth}
             alt="Illuminated Earth showing Asia, Europe and Indo-Pacific trade routes"
             width={1280}
             height={1280}
             className="animate-rotate-slow relative h-full w-full rounded-full object-cover"
-            style={{ filter: "drop-shadow(0 0 140px oklch(0.55 0.24 265 / 0.35))" }}
+            style={{ filter: "drop-shadow(0 0 170px oklch(0.55 0.24 265 / 0.42))" }}
           />
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,transparent_45%,oklch(0.135_0.022_265_/_0.85)_78%)]" />
         </div>
       </div>
       {/* readability veil */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.135_0.022_265_/_0.95)_0%,oklch(0.135_0.022_265_/_0.75)_45%,transparent_85%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.115_0.02_265_/_0.96)_0%,oklch(0.115_0.02_265_/_0.78)_46%,transparent_86%)]" />
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-16 px-6 py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-10 lg:py-32">
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-20 px-6 py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-10 lg:py-40">
         <div className="flex flex-col items-start text-left">
           <span
             className="animate-fade-up font-anton gradient-gold-text text-[1.35rem] uppercase tracking-[0.28em] sm:text-[1.6rem]"
@@ -59,38 +61,64 @@ export function Hero() {
             GeoNexus360
           </span>
           <h1
-            className="animate-fade-up mt-8 font-serif font-medium text-gold leading-[1.14] tracking-[-0.02em] text-[2.5rem] sm:text-[3.25rem] lg:text-[3.75rem] xl:text-[4.25rem]"
+            className="animate-fade-up mt-10 font-serif font-medium text-gold leading-[1.22] tracking-[-0.015em] text-[2.2rem] sm:text-[2.85rem] lg:text-[3.3rem] xl:text-[3.7rem]"
             style={{ animationDelay: "160ms" }}
           >
             Making Sense of World Headlines
           </h1>
           <p
-            className="animate-fade-up mt-8 max-w-[560px] text-[1.25rem] leading-[1.75] text-white sm:text-[1.375rem]"
+            className="animate-fade-up mt-10 max-w-[560px] text-[1.25rem] leading-[1.7] text-white/90 sm:text-[1.3125rem]"
             style={{ animationDelay: "280ms" }}
           >
             GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
           <div
-            className="animate-fade-up mt-12 flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
+            className="animate-fade-up mt-14 flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
             style={{ animationDelay: "400ms" }}
           >
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[oklch(0.762_0.128_86_/_0.6)] bg-gradient-to-b from-[oklch(0.86_0.15_90)] via-[oklch(0.762_0.128_86)] to-[oklch(0.6_0.11_75)] px-8 py-4 text-sm font-semibold tracking-wide text-[oklch(0.135_0.022_265)] shadow-[0_18px_50px_-18px_oklch(0.762_0.128_86_/_0.75)] transition-all duration-500 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[oklch(0.762_0.128_86_/_0.6)] bg-gradient-to-b from-[oklch(0.86_0.15_90)] via-[oklch(0.762_0.128_86)] to-[oklch(0.6_0.11_75)] px-9 py-4 text-sm font-semibold tracking-wide text-[oklch(0.135_0.022_265)] shadow-[0_18px_50px_-18px_oklch(0.762_0.128_86_/_0.75)] transition-all duration-700 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] sm:w-auto"
             >
               <Play size={15} fill="currentColor" /> Watch on YouTube
             </a>
             <Link
               to="/topics"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[oklch(0.762_0.128_86_/_0.55)] bg-transparent px-8 py-4 text-sm font-semibold tracking-wide text-gold transition-all duration-500 hover:-translate-y-0.5 hover:border-gold hover:bg-[oklch(0.762_0.128_86_/_0.08)] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[oklch(0.762_0.128_86_/_0.5)] bg-transparent px-9 py-4 text-sm font-semibold tracking-wide text-gold transition-all duration-700 ease-out hover:-translate-y-0.5 hover:border-gold hover:bg-[oklch(0.762_0.128_86_/_0.07)] sm:w-auto"
             >
-              Explore Topics <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
+              Explore Topics <ArrowRight size={15} className="transition-transform duration-700 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
         <div className="hidden lg:block" aria-hidden />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- CREDIBILITY STRIP ---------- */
+export function CredibilityStrip() {
+  const stats = [
+    { value: "110+", label: "Educational Explainers" },
+    { value: "120+", label: "Countries Covered" },
+    { value: "Daily", label: "Global Headlines" },
+    { value: "Data-Driven", label: "Independent Analysis" },
+  ];
+  return (
+    <section className="border-y border-[oklch(0.762_0.128_86_/_0.14)] bg-[oklch(0.105_0.018_265_/_0.6)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-px px-6 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-10 lg:py-20">
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className="animate-fade-up flex flex-col items-start border border-[oklch(0.762_0.128_86_/_0.14)] bg-[oklch(0.135_0.022_265_/_0.5)] px-7 py-9 transition-colors duration-700 hover:border-[oklch(0.762_0.128_86_/_0.35)]"
+            style={{ animationDelay: `${i * 90}ms` }}
+          >
+            <div className="font-serif text-[2rem] leading-none text-gold lg:text-[2.35rem]">{s.value}</div>
+            <div className="mt-4 text-[10.5px] uppercase tracking-[0.32em] text-white/55">{s.label}</div>
+          </div>
+        ))}
       </div>
     </section>
   );
