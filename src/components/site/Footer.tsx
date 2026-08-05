@@ -19,7 +19,7 @@ export function Footer() {
                 GEONEXUS360
               </div>
               <div className="mt-2 font-serif italic text-[11px] tracking-[0.3em] uppercase text-foreground/55">
-                Making Sense of World Headlines
+                Understanding Global Power
               </div>
             </div>
           </div>

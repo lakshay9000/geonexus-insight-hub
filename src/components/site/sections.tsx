@@ -33,9 +33,9 @@ export function Hero() {
         }}
       />
 
-      {/* Earth — right column on desktop, behind content on mobile */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[56%] lg:translate-x-[4%] lg:translate-y-[6%] lg:justify-end">
-        <div className="relative aspect-square w-[150%] max-w-none opacity-[0.22] sm:w-[124%] lg:w-[120%] lg:opacity-100">
+      {/* Earth — lower-right on desktop, behind content on mobile */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-center lg:w-[58%] lg:translate-x-[6%] lg:translate-y-[12%] lg:justify-end">
+        <div className="relative aspect-square w-[150%] max-w-none opacity-[0.2] sm:w-[124%] lg:w-[132%] lg:opacity-100">
           {/* atmospheric blue glow */}
           <div className="absolute inset-[6%] animate-breathe rounded-full bg-[radial-gradient(circle,oklch(0.55_0.24_265_/_0.42),transparent_66%)] blur-3xl" />
           <img
@@ -52,28 +52,22 @@ export function Hero() {
       {/* readability veil */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,oklch(0.115_0.02_265_/_0.96)_0%,oklch(0.115_0.02_265_/_0.78)_46%,transparent_86%)]" />
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-20 px-6 py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-10 lg:py-40">
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-20 px-6 py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:px-10 lg:py-40">
         <div className="flex flex-col items-start text-left">
-          <span
-            className="animate-fade-up font-anton text-gold text-[1.35rem] uppercase tracking-[7px] sm:text-[1.6rem]"
-            style={{ animationDelay: "60ms", textShadow: "none", textRendering: "geometricPrecision" }}
-          >
-            GEONEXUS360
-          </span>
           <h1
-            className="animate-fade-up mt-10 font-serif font-medium text-gold leading-[1.22] tracking-[-0.015em] text-[2.2rem] sm:text-[2.85rem] lg:text-[3.3rem] xl:text-[3.7rem]"
-            style={{ animationDelay: "160ms" }}
+            className="animate-fade-up max-w-[16ch] bg-gradient-to-br from-[oklch(0.92_0.11_92)] via-[oklch(0.79_0.14_86)] to-[oklch(0.6_0.11_74)] bg-clip-text font-serif italic font-medium text-transparent leading-[1.16] tracking-[-0.01em] text-[2.35rem] sm:text-[3rem] lg:text-[3.6rem] xl:text-[4.05rem]"
+            style={{ animationDelay: "120ms" }}
           >
             Making Sense of World Headlines
           </h1>
           <p
-            className="animate-fade-up mt-10 max-w-[560px] text-[1.25rem] leading-[1.7] text-white/90 sm:text-[1.3125rem]"
+            className="animate-fade-up mt-9 max-w-[560px] text-[1.25rem] leading-[1.85] text-white/85"
             style={{ animationDelay: "280ms" }}
           >
             GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
           </p>
           <div
-            className="animate-fade-up mt-14 flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
+            className="animate-fade-up mt-16 flex w-full flex-col gap-5 sm:w-auto sm:flex-row sm:items-center sm:gap-8"
             style={{ animationDelay: "400ms" }}
           >
             <a
