@@ -56,12 +56,12 @@ export function Nav() {
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-2">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="relative px-3 py-2 text-[12.5px] font-medium tracking-wide text-white/75 whitespace-nowrap transition-colors duration-300 hover:text-gold"
+              className="relative px-3.5 py-2 text-[11.5px] font-medium uppercase tracking-[0.12em] text-white/70 whitespace-nowrap transition-colors duration-500 ease-out hover:text-gold after:absolute after:bottom-1 after:left-3.5 after:right-3.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold/60 after:transition-transform after:duration-500 hover:after:scale-x-100"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: l.to === "/" }}
             >
@@ -107,13 +107,13 @@ export function Nav() {
       )}
 
       {/* Breaking news ticker — Bloomberg terminal style */}
-      <div className="border-t border-[oklch(0.762_0.128_86_/_0.18)] bg-[oklch(0.11_0.02_265_/_0.85)] backdrop-blur">
-        <div className="mx-auto flex max-w-[100vw] items-center gap-3 overflow-hidden px-4 py-1">
-          <span className="flex shrink-0 items-center gap-1.5 border-r border-[oklch(0.762_0.128_86_/_0.25)] pr-3 text-[9.5px] font-semibold uppercase tracking-[0.32em] text-[oklch(0.65_0.24_25)]">
+      <div className="border-t border-[oklch(0.762_0.128_86_/_0.14)] bg-[oklch(0.105_0.018_265_/_0.9)] backdrop-blur">
+        <div className="mx-auto flex max-w-[100vw] items-center gap-4 overflow-hidden px-5 py-[3px]">
+          <span className="flex shrink-0 items-center gap-1.5 border-r border-[oklch(0.762_0.128_86_/_0.22)] pr-4 text-[9px] font-semibold uppercase tracking-[0.34em] text-[oklch(0.65_0.24_25)]">
             <span className="h-1 w-1 animate-pulse rounded-full bg-[oklch(0.65_0.24_25)]" /> Breaking
           </span>
           <div className="relative flex-1 overflow-hidden">
-            <div className="flex animate-ticker gap-12 whitespace-nowrap text-[11px] tracking-wide text-white/70">
+            <div className="flex animate-ticker gap-16 whitespace-nowrap text-[10.5px] tracking-[0.02em] text-white/65">
               {[...breakingNews, ...breakingNews].map((d, i) => (
                 <span key={i} className="flex items-center gap-2.5">
                   <span className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-gold">{d.category}</span>
