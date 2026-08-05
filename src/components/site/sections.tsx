@@ -55,10 +55,10 @@ export function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-20 px-6 py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:px-10 lg:py-40">
         <div className="flex flex-col items-start text-left">
           <span
-            className="animate-fade-up font-anton gradient-gold-text text-[1.35rem] uppercase tracking-[0.28em] sm:text-[1.6rem]"
-            style={{ animationDelay: "60ms" }}
+            className="animate-fade-up font-anton text-gold text-[1.35rem] uppercase tracking-[7px] sm:text-[1.6rem]"
+            style={{ animationDelay: "60ms", textShadow: "none", textRendering: "geometricPrecision" }}
           >
-            GeoNexus360
+            GEONEXUS360
           </span>
           <h1
             className="animate-fade-up mt-10 font-serif font-medium text-gold leading-[1.22] tracking-[-0.015em] text-[2.2rem] sm:text-[2.85rem] lg:text-[3.3rem] xl:text-[3.7rem]"

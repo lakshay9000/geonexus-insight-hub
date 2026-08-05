@@ -43,14 +43,14 @@ export function Nav() {
           aria-label="GeoNexus360 home"
         >
           <Logo className="h-[3.3rem] w-[3.3rem] shrink-0 transition-transform duration-500 group-hover:rotate-12" />
-          <span
-            className="flex flex-col leading-none"
-            style={{ filter: "drop-shadow(0 0 18px oklch(0.82 0.15 85 / 0.35))" }}
-          >
-            <span className="font-display whitespace-nowrap text-gold text-lg sm:text-2xl md:text-[1.55rem] lg:text-[1.75rem] tracking-[0.18em]">
-              GEONEXUS<span className="text-gold-bright">360</span>
+          <span className="flex flex-col leading-none">
+            <span
+              className="font-anton whitespace-nowrap uppercase text-gold text-[1.1rem] sm:text-[1.35rem] md:text-[1.5rem] lg:text-[1.7rem] tracking-[6px] lg:tracking-[8px]"
+              style={{ textShadow: "none", WebkitFontSmoothing: "antialiased", textRendering: "geometricPrecision" }}
+            >
+              GEONEXUS360
             </span>
-            <span className="mt-1.5 hidden sm:block font-serif italic text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-foreground/55">
+            <span className="mt-2 hidden sm:block font-serif italic text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-foreground/55">
               Making Sense of World Headlines
             </span>
           </span>

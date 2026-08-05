@@ -11,11 +11,14 @@ export function Footer() {
         <div className="lg:col-span-2">
           <div className="flex items-center gap-4">
             <Logo className="h-14 w-14" />
-            <div style={{ filter: "drop-shadow(0 0 18px oklch(0.82 0.15 85 / 0.3))" }}>
-              <div className="font-display text-xl tracking-[0.2em] text-gold whitespace-nowrap">
-                GEONEXUS<span className="text-gold-bright">360</span>
+            <div>
+              <div
+                className="font-anton text-[1.45rem] uppercase tracking-[7px] text-gold whitespace-nowrap"
+                style={{ textShadow: "none", textRendering: "geometricPrecision" }}
+              >
+                GEONEXUS360
               </div>
-              <div className="mt-1.5 font-serif italic text-[11px] tracking-[0.28em] uppercase text-foreground/55">
+              <div className="mt-2 font-serif italic text-[11px] tracking-[0.3em] uppercase text-foreground/55">
                 Making Sense of World Headlines
               </div>
             </div>
