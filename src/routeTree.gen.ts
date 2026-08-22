@@ -14,7 +14,6 @@ import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as MapsRouteImport } from './routes/maps'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CountriesRouteImport } from './routes/countries'
@@ -45,11 +44,6 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapsRoute = MapsRouteImport.update({
-  id: '/maps',
-  path: '/maps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
@@ -90,7 +84,6 @@ export interface FileRoutesByFullPath {
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -104,7 +97,6 @@ export interface FileRoutesByTo {
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -119,7 +111,6 @@ export interface FileRoutesById {
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -135,7 +126,6 @@ export interface FileRouteTypes {
     | '/countries'
     | '/disclaimer'
     | '/global-developments'
-    | '/maps'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
@@ -149,7 +139,6 @@ export interface FileRouteTypes {
     | '/countries'
     | '/disclaimer'
     | '/global-developments'
-    | '/maps'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
@@ -163,7 +152,6 @@ export interface FileRouteTypes {
     | '/countries'
     | '/disclaimer'
     | '/global-developments'
-    | '/maps'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
@@ -178,7 +166,6 @@ export interface RootRouteChildren {
   CountriesRoute: typeof CountriesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
-  MapsRoute: typeof MapsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -221,13 +208,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/maps': {
-      id: '/maps'
-      path: '/maps'
-      fullPath: '/maps'
-      preLoaderRoute: typeof MapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/global-developments': {
@@ -282,7 +262,6 @@ const rootRouteChildren: RootRouteChildren = {
   CountriesRoute: CountriesRoute,
   DisclaimerRoute: DisclaimerRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
-  MapsRoute: MapsRoute,
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
