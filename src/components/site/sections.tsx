@@ -61,11 +61,20 @@ export function Hero() {
             Making Sense of World Headlines
           </h1>
           <p
-            className="animate-fade-up mt-9 max-w-[560px] text-[1.25rem] leading-[1.85] text-white/85"
+            className="animate-fade-up mt-9 max-w-[600px] text-[1.25rem] leading-[1.8] text-white/85"
             style={{ animationDelay: "280ms" }}
           >
-            GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
+            GeoNexus360 decodes the history, politics and geopolitics behind the headlines —
+            turning complex global affairs into concise, educational insights.
           </p>
+          <p
+            className="animate-fade-up mt-5 max-w-[560px] text-[1.0625rem] leading-[1.8] text-white/65"
+            style={{ animationDelay: "340ms" }}
+          >
+            We explore geopolitics, international relations, diplomacy, defence, economics, trade,
+            technology, political ideas and the forces shaping our world.
+          </p>
+
           <div
             className="animate-fade-up mt-16 flex w-full flex-col gap-5 sm:w-auto sm:flex-row sm:items-center sm:gap-8"
             style={{ animationDelay: "400ms" }}
