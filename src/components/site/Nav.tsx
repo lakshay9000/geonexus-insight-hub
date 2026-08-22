@@ -6,15 +6,15 @@ import { breakingNews } from "./data";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/videos", label: "YouTube Shorts" },
-  { to: "/global-developments", label: "Global Developments" },
-  { to: "/topics", label: "Topics" },
+  { to: "/world", label: "World" },
+  { to: "/geopolitics", label: "Geopolitics" },
+  { to: "/history", label: "History" },
+  { to: "/politics-ideas", label: "Politics & Ideas" },
   { to: "/countries", label: "Countries" },
-  { to: "/maps", label: "Maps" },
   { to: "/resources", label: "Resources" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about", label: "About" },
 ] as const;
+
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);

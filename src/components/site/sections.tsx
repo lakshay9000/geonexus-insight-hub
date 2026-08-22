@@ -61,11 +61,20 @@ export function Hero() {
             Making Sense of World Headlines
           </h1>
           <p
-            className="animate-fade-up mt-9 max-w-[560px] text-[1.25rem] leading-[1.85] text-white/85"
+            className="animate-fade-up mt-9 max-w-[600px] text-[1.25rem] leading-[1.8] text-white/85"
             style={{ animationDelay: "280ms" }}
           >
-            GeoNexus360 creates concise educational explainers on geopolitics, diplomacy, defence, economics, trade, technology and the forces shaping our world.
+            GeoNexus360 decodes the history, politics and geopolitics behind the headlines —
+            turning complex global affairs into concise, educational insights.
           </p>
+          <p
+            className="animate-fade-up mt-5 max-w-[560px] text-[1.0625rem] leading-[1.8] text-white/65"
+            style={{ animationDelay: "340ms" }}
+          >
+            We explore geopolitics, international relations, diplomacy, defence, economics, trade,
+            technology, political ideas and the forces shaping our world.
+          </p>
+
           <div
             className="animate-fade-up mt-16 flex w-full flex-col gap-5 sm:w-auto sm:flex-row sm:items-center sm:gap-8"
             style={{ animationDelay: "400ms" }}
@@ -457,5 +466,69 @@ export function ContactBlock() {
         </a>
       ))}
     </div>
+  );
+}
+/* ---------- EDITORIAL GRID (text-led explainer cards) ---------- */
+export function EditorialGrid({
+  items,
+  limit,
+}: {
+  items: readonly { category: string; title: string; summary: string }[];
+  limit?: number;
+}) {
+  const list = limit ? items.slice(0, limit) : items;
+  return (
+    <div className="grid gap-px border-t border-[oklch(0.762_0.128_86_/_0.14)] sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((it) => (
+        <article
+          key={it.title}
+          className="group flex flex-col border-b border-r border-[oklch(0.762_0.128_86_/_0.14)] px-7 py-9 transition-colors duration-500 hover:bg-[oklch(0.762_0.128_86_/_0.04)]"
+        >
+          <div className="font-display text-[10px] uppercase tracking-[0.34em] text-gold-bright/80">
+            {it.category}
+          </div>
+          <h3 className="mt-4 font-serif text-[1.45rem] leading-snug text-gold transition-colors duration-500 group-hover:text-[oklch(0.72_0.2_55)]">
+            {it.title}
+          </h3>
+          <p className="mt-4 text-[0.95rem] leading-[1.75] text-foreground/70">{it.summary}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- WATCH CTA ---------- */
+export function WatchCTA() {
+  return (
+    <section className="border-y border-[oklch(0.762_0.128_86_/_0.16)] bg-[oklch(0.105_0.018_265_/_0.7)]">
+      <div className="mx-auto flex max-w-[1100px] flex-col items-center px-6 py-24 text-center lg:py-32">
+        <div className="font-display text-[10px] uppercase tracking-[0.4em] text-gold-bright/80">
+          Watch GeoNexus360
+        </div>
+        <h2 className="mt-6 max-w-[22ch] font-serif text-3xl leading-[1.2] text-gold sm:text-4xl lg:text-[2.9rem]">
+          Global affairs, explained in a minute.
+        </h2>
+        <p className="mt-6 max-w-[560px] text-[1.05rem] leading-[1.8] text-white/75">
+          New explainers on geopolitics, history and political ideas every week. Subscribe on
+          YouTube, or browse the complete Shorts archive.
+        </p>
+        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[oklch(0.762_0.128_86_/_0.6)] bg-gradient-to-b from-[oklch(0.86_0.15_90)] via-[oklch(0.762_0.128_86)] to-[oklch(0.6_0.11_75)] px-9 py-4 text-sm font-semibold tracking-wide text-[oklch(0.135_0.022_265)] shadow-[0_18px_50px_-18px_oklch(0.762_0.128_86_/_0.7)] transition-all duration-700 hover:-translate-y-0.5 hover:brightness-[1.06]"
+          >
+            <Play size={15} fill="currentColor" /> Subscribe on YouTube
+          </a>
+          <Link
+            to="/videos"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold transition-colors hover:text-[oklch(0.72_0.2_55)]"
+          >
+            Full Shorts Archive <ArrowRight size={14} />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

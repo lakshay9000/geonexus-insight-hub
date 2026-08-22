@@ -9,19 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorldRouteImport } from './routes/world'
 import { Route as VideosRouteImport } from './routes/videos'
 import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as MapsRouteImport } from './routes/maps'
+import { Route as PoliticsIdeasRouteImport } from './routes/politics-ideas'
+import { Route as HistoryRouteImport } from './routes/history'
 import { Route as GlobalDevelopmentsRouteImport } from './routes/global-developments'
+import { Route as GeopoliticsRouteImport } from './routes/geopolitics'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CountriesRouteImport } from './routes/countries'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WorldRoute = WorldRouteImport.update({
+  id: '/world',
+  path: '/world',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideosRoute = VideosRouteImport.update({
   id: '/videos',
   path: '/videos',
@@ -47,14 +55,24 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MapsRoute = MapsRouteImport.update({
-  id: '/maps',
-  path: '/maps',
+const PoliticsIdeasRoute = PoliticsIdeasRouteImport.update({
+  id: '/politics-ideas',
+  path: '/politics-ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlobalDevelopmentsRoute = GlobalDevelopmentsRouteImport.update({
   id: '/global-developments',
   path: '/global-developments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeopoliticsRoute = GeopoliticsRouteImport.update({
+  id: '/geopolitics',
+  path: '/geopolitics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -89,13 +107,16 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/geopolitics': typeof GeopoliticsRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
+  '/history': typeof HistoryRoute
+  '/politics-ideas': typeof PoliticsIdeasRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
+  '/world': typeof WorldRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,13 +124,16 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/geopolitics': typeof GeopoliticsRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
+  '/history': typeof HistoryRoute
+  '/politics-ideas': typeof PoliticsIdeasRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
+  '/world': typeof WorldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,13 +142,16 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/geopolitics': typeof GeopoliticsRoute
   '/global-developments': typeof GlobalDevelopmentsRoute
-  '/maps': typeof MapsRoute
+  '/history': typeof HistoryRoute
+  '/politics-ideas': typeof PoliticsIdeasRoute
   '/privacy': typeof PrivacyRoute
   '/resources': typeof ResourcesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/videos': typeof VideosRoute
+  '/world': typeof WorldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,13 +161,16 @@ export interface FileRouteTypes {
     | '/contact'
     | '/countries'
     | '/disclaimer'
+    | '/geopolitics'
     | '/global-developments'
-    | '/maps'
+    | '/history'
+    | '/politics-ideas'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
+    | '/world'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,13 +178,16 @@ export interface FileRouteTypes {
     | '/contact'
     | '/countries'
     | '/disclaimer'
+    | '/geopolitics'
     | '/global-developments'
-    | '/maps'
+    | '/history'
+    | '/politics-ideas'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
+    | '/world'
   id:
     | '__root__'
     | '/'
@@ -162,13 +195,16 @@ export interface FileRouteTypes {
     | '/contact'
     | '/countries'
     | '/disclaimer'
+    | '/geopolitics'
     | '/global-developments'
-    | '/maps'
+    | '/history'
+    | '/politics-ideas'
     | '/privacy'
     | '/resources'
     | '/sitemap.xml'
     | '/topics'
     | '/videos'
+    | '/world'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,17 +213,27 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CountriesRoute: typeof CountriesRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  GeopoliticsRoute: typeof GeopoliticsRoute
   GlobalDevelopmentsRoute: typeof GlobalDevelopmentsRoute
-  MapsRoute: typeof MapsRoute
+  HistoryRoute: typeof HistoryRoute
+  PoliticsIdeasRoute: typeof PoliticsIdeasRoute
   PrivacyRoute: typeof PrivacyRoute
   ResourcesRoute: typeof ResourcesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TopicsRoute: typeof TopicsRoute
   VideosRoute: typeof VideosRoute
+  WorldRoute: typeof WorldRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/world': {
+      id: '/world'
+      path: '/world'
+      fullPath: '/world'
+      preLoaderRoute: typeof WorldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/videos': {
       id: '/videos'
       path: '/videos'
@@ -223,11 +269,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/maps': {
-      id: '/maps'
-      path: '/maps'
-      fullPath: '/maps'
-      preLoaderRoute: typeof MapsRouteImport
+    '/politics-ideas': {
+      id: '/politics-ideas'
+      path: '/politics-ideas'
+      fullPath: '/politics-ideas'
+      preLoaderRoute: typeof PoliticsIdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/global-developments': {
@@ -235,6 +288,13 @@ declare module '@tanstack/react-router' {
       path: '/global-developments'
       fullPath: '/global-developments'
       preLoaderRoute: typeof GlobalDevelopmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geopolitics': {
+      id: '/geopolitics'
+      path: '/geopolitics'
+      fullPath: '/geopolitics'
+      preLoaderRoute: typeof GeopoliticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -281,14 +341,27 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CountriesRoute: CountriesRoute,
   DisclaimerRoute: DisclaimerRoute,
+  GeopoliticsRoute: GeopoliticsRoute,
   GlobalDevelopmentsRoute: GlobalDevelopmentsRoute,
-  MapsRoute: MapsRoute,
+  HistoryRoute: HistoryRoute,
+  PoliticsIdeasRoute: PoliticsIdeasRoute,
   PrivacyRoute: PrivacyRoute,
   ResourcesRoute: ResourcesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TopicsRoute: TopicsRoute,
   VideosRoute: VideosRoute,
+  WorldRoute: WorldRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
