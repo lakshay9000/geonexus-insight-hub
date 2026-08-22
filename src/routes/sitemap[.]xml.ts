@@ -15,16 +15,20 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/world", changefreq: "daily", priority: "0.9" },
+          { path: "/geopolitics", changefreq: "weekly", priority: "0.9" },
+          { path: "/history", changefreq: "weekly", priority: "0.8" },
+          { path: "/politics-ideas", changefreq: "weekly", priority: "0.8" },
+          { path: "/countries", changefreq: "monthly", priority: "0.7" },
+          { path: "/resources", changefreq: "monthly", priority: "0.6" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
           { path: "/videos", changefreq: "weekly", priority: "0.9" },
-          { path: "/global-developments", changefreq: "weekly", priority: "0.9" },
+          { path: "/global-developments", changefreq: "weekly", priority: "0.6" },
           { path: "/topics", changefreq: "monthly", priority: "0.7" },
-          { path: "/countries", changefreq: "monthly", priority: "0.7" },
-          { path: "/maps", changefreq: "monthly", priority: "0.7" },
-          { path: "/resources", changefreq: "monthly", priority: "0.6" },
           { path: "/contact", changefreq: "monthly", priority: "0.6" },
           { path: "/privacy", changefreq: "monthly", priority: "0.3" },
           { path: "/disclaimer", changefreq: "monthly", priority: "0.3" },
+
         ];
         const urls = entries
           .map(
