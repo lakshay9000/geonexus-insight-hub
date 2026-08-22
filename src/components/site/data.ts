@@ -89,3 +89,31 @@ export const breakingNews = [
   { category: "Indo-Pacific", title: "Quad reaffirms maritime cooperation" },
   { category: "Trade", title: "Red Sea shipping volumes remain below 2023 levels" },
 ] as const;
+/* ---------- EDITORIAL PILLARS ---------- */
+
+export const historyExplainers = [
+  { category: "Partition & Independence", title: "How 1947 Still Shapes South Asian Strategy", summary: "Borders drawn in months continue to define Kashmir, water treaties and nuclear deterrence on the subcontinent." },
+  { category: "Cold War", title: "Non-Alignment and the Origins of Strategic Autonomy", summary: "Why India refused both blocs — and how that instinct survives in today's multipolar balancing act." },
+  { category: "Wars & Battles", title: "The Battles That Redrew the Modern Middle East", summary: "From Sykes-Picot to 1948, 1967 and 1973 — the campaigns behind today's fault lines." },
+  { category: "Empire & Trade", title: "Sea Power, Spice and the First Global Economy", summary: "How maritime empires built the chokepoints that still govern world trade." },
+  { category: "Turning Points", title: "1971, 1991, 2008: Three Shocks That Reset World Order", summary: "War, the Soviet collapse and the financial crisis — and the strategic reordering each triggered." },
+  { category: "Archives", title: "Timelines: A Century of Great-Power Competition", summary: "A visual chronology of alliances, arms races and the treaties that held — or failed." },
+] as const;
+
+export const geopoliticsConcepts = [
+  { category: "Strategy", title: "Chokepoints: Why Geography Still Decides Power", summary: "Hormuz, Malacca, Suez, Bab el-Mandeb — how narrow waters translate into leverage." },
+  { category: "Deterrence", title: "Nuclear Deterrence, Explained Simply", summary: "Second-strike capability, no-first-use and the logic that keeps great powers cautious." },
+  { category: "Economic Statecraft", title: "Sanctions, Tariffs and Weaponised Interdependence", summary: "How trade, finance and technology became instruments of coercion." },
+  { category: "Critical Minerals", title: "The Minerals Behind the Energy Transition", summary: "Lithium, cobalt, nickel and rare earths — concentration, processing and dependency." },
+  { category: "Technology", title: "Semiconductors as Strategic Infrastructure", summary: "Why a handful of fabs and one lithography firm sit at the centre of global competition." },
+  { category: "Alliances", title: "Balancing, Bandwagoning and Hedging", summary: "The three moves states make when power shifts — with real-world examples." },
+] as const;
+
+export const politicsIdeas = [
+  { category: "IR Theory", title: "Realism vs Liberalism vs Constructivism", summary: "Three lenses on why states behave the way they do — applied to current crises." },
+  { category: "Ideologies", title: "Nationalism, Populism and Sovereignty", summary: "How political ideas travel across borders and reshape foreign policy." },
+  { category: "Concepts", title: "What Sovereignty Actually Means Today", summary: "Legal, economic and digital sovereignty — and where they collide." },
+  { category: "Order", title: "Hegemony, Multipolarity and the Rules-Based Order", summary: "Who writes the rules, who enforces them, and what happens when they weaken." },
+  { category: "Political Economy", title: "Industrial Policy Is Back — Why?", summary: "From Washington to Delhi to Brussels, the state is intervening again." },
+  { category: "Institutions", title: "Do the UN, WTO and IMF Still Matter?", summary: "The institutional architecture of global governance, under strain." },
+] as const;
