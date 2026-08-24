@@ -6,15 +6,16 @@ import {
   SectionHeader,
   DevelopmentsGrid,
   ShortsGrid,
-  TopicsCloud,
+  EditorialGrid,
   AboutSummary,
-  ContactBlock,
   FeaturedShort,
   CredibilityStrip,
+  WatchCTA,
 } from "@/components/site/sections";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { latestShortsQueryOptions } from "@/lib/youtube.functions";
+import { historyExplainers, geopoliticsConcepts, politicsIdeas } from "@/components/site/data";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(latestShortsQueryOptions()),
@@ -29,15 +30,28 @@ export const Route = createFileRoute("/")({
   ),
   head: () => ({
     meta: [
-      { title: "GeoNexus360 — Understanding Global Power, Economics & Strategy" },
-      { name: "description", content: "Concise, data-driven YouTube Shorts explaining geopolitics, international relations, defence, global trade, energy security, critical minerals, semiconductors and India's strategic interests." },
-      { property: "og:title", content: "GeoNexus360 — Understanding Global Power, Economics & Strategy" },
-      { property: "og:description", content: "Independent digital media platform decoding geopolitics and strategy through visual explainers." },
+      { title: "GeoNexus360 — History, Politics & Geopolitics Explained" },
+      { name: "description", content: "GeoNexus360 decodes the history, politics and geopolitics behind the headlines — turning complex global affairs into concise, educational insights." },
+      { property: "og:title", content: "GeoNexus360 — History, Politics & Geopolitics Explained" },
+      { property: "og:description", content: "Geopolitics, international relations, history and political ideas, explained concisely." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
 });
+
+function SectionLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link
+      to={to}
+      className="hidden lg:inline-flex items-center gap-2 whitespace-nowrap pb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold transition-colors hover:text-[oklch(0.72_0.2_55)]"
+    >
+      {label} <ArrowRight size={14} />
+    </Link>
+  );
+}
 
 function Index() {
   const { data } = useSuspenseQuery(latestShortsQueryOptions());
@@ -53,57 +67,92 @@ function Index() {
 
       <FeaturedShort short={featuredShort} />
 
-      <section id="developments" className="mx-auto max-w-[1280px] px-6 py-32 lg:px-10 lg:py-44">
+      {/* LATEST WORLD DEVELOPMENTS */}
+      <section id="world" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
         <div className="flex items-end justify-between gap-6">
           <SectionHeader
-            eyebrow="Global Developments"
-            title="The world, decoded weekly."
-            description="A curated newsroom of the geopolitical, economic and strategic stories shaping the decade."
+            eyebrow="Latest World Developments"
+            title="What is happening now, explained."
+            description="Current geopolitical developments and the latest one-minute explainers from our YouTube Shorts library."
           />
-          <Link to="/global-developments" className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold hover:text-[oklch(0.72_0.2_55)] transition-colors whitespace-nowrap pb-4">
-            All Developments <ArrowRight size={14} />
-          </Link>
+          <SectionLink to="/world" label="All Developments" />
         </div>
         <DevelopmentsGrid limit={6} shorts={shorts} />
-      </section>
-
-      <section className="border-y border-navy bg-navy-surface/30">
-        <div className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
-          <div className="flex items-end justify-between gap-6">
-            <SectionHeader
-              eyebrow="Latest YouTube Shorts"
-              title="One minute. One idea. One strategic shift."
-            />
-            <Link to="/videos" className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold hover:text-[oklch(0.72_0.2_55)] transition-colors whitespace-nowrap pb-4">
-              All Videos <ArrowRight size={14} />
-            </Link>
-          </div>
+        <div className="mt-16">
           <ShortsGrid items={latestShorts} />
         </div>
       </section>
 
-      <section id="topics" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
-        <SectionHeader
-          eyebrow="Explore Topics"
-          title="The forces reshaping the 21st century."
-          description="From great-power rivalry to the strategic minerals powering the energy transition — a lens for every angle of global affairs."
-        />
-        <TopicsCloud />
-      </section>
-
-      <section id="about" className="border-y border-navy bg-navy-surface/30">
+      {/* UNDERSTAND THE STORY */}
+      <section id="history" className="border-y border-navy bg-navy-surface/30">
         <div className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
-          <AboutSummary />
+          <div className="flex items-end justify-between gap-6">
+            <SectionHeader
+              eyebrow="Understand the Story"
+              title="Every headline has a history."
+              description="Historical background and context — wars, treaties, independence stories and the turning points that shaped today's world."
+            />
+            <SectionLink to="/history" label="All History" />
+          </div>
+          <EditorialGrid items={historyExplainers} limit={6} />
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
-        <SectionHeader
-          eyebrow="Contact"
-          title="Follow, subscribe, get in touch."
-          description="For collaborations, story tips or press enquiries, reach us on any of the channels below."
+      {/* GEOPOLITICS EXPLAINED */}
+      <section id="geopolitics" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
+        <div className="flex items-end justify-between gap-6">
+          <SectionHeader
+            eyebrow="Geopolitics Explained"
+            title="The forces shaping global power."
+            description="Evergreen strategic explainers — chokepoints, deterrence, economic statecraft, critical minerals and technology."
+          />
+          <SectionLink to="/geopolitics" label="All Geopolitics" />
+        </div>
+        <EditorialGrid items={geopoliticsConcepts} limit={6} />
+      </section>
+
+      {/* POLITICS & IDEAS */}
+      <section id="politics-ideas" className="border-y border-navy bg-navy-surface/30">
+        <div className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
+          <div className="flex items-end justify-between gap-6">
+            <SectionHeader
+              eyebrow="Politics & Ideas"
+              title="The ideas behind the interests."
+              description="Political theories, ideologies and international-relations concepts, connected to real-world developments."
+            />
+            <SectionLink to="/politics-ideas" label="All Ideas" />
+          </div>
+          <EditorialGrid items={politicsIdeas} limit={6} />
+        </div>
+      </section>
+
+      {/* EXPLORE COUNTRIES */}
+      <section id="countries" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
+        <div className="flex items-end justify-between gap-6">
+          <SectionHeader
+            eyebrow="Explore Countries"
+            title="Power, seen country by country."
+            description="History, politics, foreign policy, economy, defence and strategic interests — nation by nation."
+          />
+          <SectionLink to="/countries" label="All Countries" />
+        </div>
+        <EditorialGrid
+          items={[
+            { category: "India", title: "Strategic Autonomy in a Multipolar World", summary: "Balancing Washington, Moscow and Beijing while building industrial and defence capacity." },
+            { category: "China", title: "Rare Earths, Belt and Road, and Tech Power", summary: "How economic scale is converted into strategic leverage." },
+            { category: "United States", title: "Alliances, Export Controls and Industrial Policy", summary: "The instruments behind American primacy — and their limits." },
+            { category: "Russia", title: "Energy Leverage and the Post-Sanctions Economy", summary: "Pipelines, the Arctic and a reoriented trade map." },
+            { category: "Middle East", title: "Oil, Chokepoints and Shifting Alignments", summary: "Gulf diplomacy, normalisation and the security of global energy." },
+            { category: "Europe", title: "Energy Transition and Strategic Dependence", summary: "Industrial policy, defence rearmament and supply-chain exposure." },
+          ]}
         />
-        <ContactBlock />
+      </section>
+
+      {/* WATCH GEONEXUS360 */}
+      <WatchCTA />
+
+      <section id="about" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
+        <AboutSummary />
       </section>
     </PageShell>
   );
