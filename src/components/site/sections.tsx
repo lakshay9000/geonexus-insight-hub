@@ -88,10 +88,11 @@ export function Hero() {
               <Play size={15} fill="currentColor" /> Watch on YouTube
             </a>
             <Link
-              to="/topics"
+              to="/geopolitics"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[oklch(0.762_0.128_86_/_0.5)] bg-transparent px-9 py-4 text-sm font-semibold tracking-wide text-gold transition-all duration-700 ease-out hover:-translate-y-0.5 hover:border-gold hover:bg-[oklch(0.762_0.128_86_/_0.07)] sm:w-auto"
             >
-              Explore Topics <ArrowRight size={15} className="transition-transform duration-700 group-hover:translate-x-1" />
+              Explore Geopolitics <ArrowRight size={15} className="transition-transform duration-700 group-hover:translate-x-1" />
+
             </Link>
           </div>
         </div>
