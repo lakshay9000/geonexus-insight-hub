@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      substack_cache: {
+        Row: {
+          cache_key: string
+          data: Json
+          expires_at: string
+          fetched_at: string
+          id: string
+        }
+        Insert: {
+          cache_key: string
+          data?: Json
+          expires_at?: string
+          fetched_at?: string
+          id?: string
+        }
+        Update: {
+          cache_key?: string
+          data?: Json
+          expires_at?: string
+          fetched_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       youtube_cache: {
         Row: {
           cache_key: string
