@@ -92,7 +92,10 @@ function Page() {
                 <button
                   key={t}
                   type="button"
-                  onClick={() => setTopic(t)}
+                  onClick={() => {
+                    setTopic(t);
+                    setVisible(PAGE_SIZE);
+                  }}
                   className={`rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors ${
                     topic === t
                       ? "border-[oklch(0.762_0.128_86_/_0.6)] bg-[oklch(0.762_0.128_86_/_0.12)] text-gold"
