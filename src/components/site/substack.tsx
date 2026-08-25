@@ -94,7 +94,7 @@ export function DeskSection({ posts }: { posts: SubstackPost[] }) {
               From the GeoNexus360 Desk
             </div>
             <h2 className="mt-6 font-serif text-3xl leading-[1.2] text-gold sm:text-4xl lg:text-[2.6rem]">
-              Long-form analysis from the desk.
+              Latest analysis, explainers &amp; perspectives
             </h2>
             <p className="mt-5 text-[1.05rem] leading-[1.8] text-white/75">
               Long-form analysis, context and perspectives on the forces shaping our world.
