@@ -15,10 +15,18 @@ import {
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { latestShortsQueryOptions } from "@/lib/youtube.functions";
+import { analysisQueryOptions } from "@/lib/substack.functions";
+import { DeskSection } from "@/components/site/substack";
 import { historyExplainers, geopoliticsConcepts, politicsIdeas } from "@/components/site/data";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(latestShortsQueryOptions()),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(latestShortsQueryOptions()),
+      context.queryClient.ensureQueryData(analysisQueryOptions()),
+    ]);
+  },
+
   component: Index,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-red-500">
@@ -55,7 +63,9 @@ function SectionLink({ to, label }: { to: string; label: string }) {
 
 function Index() {
   const { data } = useSuspenseQuery(latestShortsQueryOptions());
+  const { data: analysis } = useSuspenseQuery(analysisQueryOptions());
   const shorts = data.shorts;
+
   const featuredShort = shorts[0];
   const latestShorts = shorts.slice(1, 7);
 
@@ -148,8 +158,12 @@ function Index() {
         />
       </section>
 
+      {/* FROM THE GEONEXUS360 DESK */}
+      <DeskSection posts={analysis.posts} />
+
       {/* WATCH GEONEXUS360 */}
       <WatchCTA />
+
 
       <section id="about" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
         <AboutSummary />
