@@ -59,12 +59,14 @@ function Page() {
     });
   }, [posts, query, topic]);
 
+  const shown = filtered.slice(0, visible);
+
   return (
     <PageShell>
       <PageHero
         eyebrow="From the GeoNexus360 Desk"
-        title="Analysis, context and perspective."
-        subtitle="Long-form analysis, context and perspectives on the forces shaping our world. Articles open in full on Substack."
+        title="GeoNexus360 Analysis"
+        subtitle="Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world."
       />
 
       <section className="mx-auto max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
