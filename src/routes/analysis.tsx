@@ -41,6 +41,8 @@ function Page() {
 
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("all");
+  const PAGE_SIZE = 12;
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   const topics = useMemo(() => {
     const set = new Set<string>();
