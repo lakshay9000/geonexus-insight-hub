@@ -22,6 +22,7 @@ import { Route as GeopoliticsRouteImport } from './routes/geopolitics'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as CountriesRouteImport } from './routes/countries'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -90,6 +91,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -104,6 +110,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/analysis': typeof AnalysisRoute
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/analysis': typeof AnalysisRoute
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/analysis': typeof AnalysisRoute
   '/contact': typeof ContactRoute
   '/countries': typeof CountriesRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/analysis'
     | '/contact'
     | '/countries'
     | '/disclaimer'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/analysis'
     | '/contact'
     | '/countries'
     | '/disclaimer'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/analysis'
     | '/contact'
     | '/countries'
     | '/disclaimer'
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AnalysisRoute: typeof AnalysisRoute
   ContactRoute: typeof ContactRoute
   CountriesRoute: typeof CountriesRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -318,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -338,6 +358,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AnalysisRoute: AnalysisRoute,
   ContactRoute: ContactRoute,
   CountriesRoute: CountriesRoute,
   DisclaimerRoute: DisclaimerRoute,

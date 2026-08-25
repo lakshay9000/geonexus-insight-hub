@@ -15,10 +15,18 @@ import {
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { latestShortsQueryOptions } from "@/lib/youtube.functions";
+import { analysisQueryOptions } from "@/lib/substack.functions";
+import { DeskSection } from "@/components/site/substack";
 import { historyExplainers, geopoliticsConcepts, politicsIdeas } from "@/components/site/data";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(latestShortsQueryOptions()),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(latestShortsQueryOptions()),
+      context.queryClient.ensureQueryData(analysisQueryOptions()),
+    ]);
+  },
+
   component: Index,
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-red-500">
