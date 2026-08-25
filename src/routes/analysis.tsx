@@ -16,16 +16,17 @@ export const Route = createFileRoute("/analysis")({
   ),
   head: () => ({
     meta: [
-      { title: "Analysis — From the GeoNexus360 Desk" },
+      { title: "GeoNexus360 Analysis — Geopolitics & History Explained" },
       {
         name: "description",
         content:
-          "Long-form analysis, context and perspectives on the forces shaping our world — the complete public archive of GeoNexus360 essays.",
+          "Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world.",
       },
-      { property: "og:title", content: "Analysis — From the GeoNexus360 Desk" },
+      { property: "og:title", content: "GeoNexus360 Analysis" },
       {
         property: "og:description",
-        content: "Long-form analysis, context and perspectives on the forces shaping our world.",
+        content:
+          "Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,6 +41,8 @@ function Page() {
 
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("all");
+  const PAGE_SIZE = 12;
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   const topics = useMemo(() => {
     const set = new Set<string>();
@@ -56,12 +59,14 @@ function Page() {
     });
   }, [posts, query, topic]);
 
+  const shown = filtered.slice(0, visible);
+
   return (
     <PageShell>
       <PageHero
         eyebrow="From the GeoNexus360 Desk"
-        title="Analysis, context and perspective."
-        subtitle="Long-form analysis, context and perspectives on the forces shaping our world. Articles open in full on Substack."
+        title="GeoNexus360 Analysis"
+        subtitle="Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world."
       />
 
       <section className="mx-auto max-w-[1280px] px-6 py-20 lg:px-10 lg:py-24">
@@ -72,7 +77,10 @@ function Page() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisible(PAGE_SIZE);
+              }}
               placeholder="Search analysis"
               className="w-full rounded-full border border-[oklch(0.762_0.128_86_/_0.22)] bg-[oklch(0.12_0.02_265_/_0.7)] py-3 pl-11 pr-5 text-sm text-foreground/90 placeholder:text-foreground/40 outline-none transition-colors focus:border-[oklch(0.762_0.128_86_/_0.55)]"
             />
@@ -84,7 +92,10 @@ function Page() {
                 <button
                   key={t}
                   type="button"
-                  onClick={() => setTopic(t)}
+                  onClick={() => {
+                    setTopic(t);
+                    setVisible(PAGE_SIZE);
+                  }}
                   className={`rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors ${
                     topic === t
                       ? "border-[oklch(0.762_0.128_86_/_0.6)] bg-[oklch(0.762_0.128_86_/_0.12)] text-gold"

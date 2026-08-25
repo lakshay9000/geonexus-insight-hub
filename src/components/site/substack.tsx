@@ -44,7 +44,7 @@ export function AnalysisCard({ post }: { post: SubstackPost }) {
           <p className="mt-4 text-[0.95rem] leading-[1.75] text-foreground/70">{post.excerpt}</p>
         )}
         <span className="mt-7 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
-          Read Analysis <ArrowRight size={13} />
+          Read Full Analysis <ArrowRight size={13} />
         </span>
       </a>
     </article>
@@ -94,7 +94,7 @@ export function DeskSection({ posts }: { posts: SubstackPost[] }) {
               From the GeoNexus360 Desk
             </div>
             <h2 className="mt-6 font-serif text-3xl leading-[1.2] text-gold sm:text-4xl lg:text-[2.6rem]">
-              Long-form analysis from the desk.
+              Latest analysis, explainers &amp; perspectives
             </h2>
             <p className="mt-5 text-[1.05rem] leading-[1.8] text-white/75">
               Long-form analysis, context and perspectives on the forces shaping our world.
