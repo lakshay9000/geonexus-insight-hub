@@ -44,7 +44,7 @@ export function AnalysisCard({ post }: { post: SubstackPost }) {
           <p className="mt-4 text-[0.95rem] leading-[1.75] text-foreground/70">{post.excerpt}</p>
         )}
         <span className="mt-7 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
-          Read Analysis <ArrowRight size={13} />
+          Read Full Analysis <ArrowRight size={13} />
         </span>
       </a>
     </article>
