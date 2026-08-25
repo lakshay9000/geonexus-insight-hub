@@ -53,7 +53,9 @@ export function Footer() {
               { to: "/countries", label: "Countries" },
               { to: "/resources", label: "Resources" },
               { to: "/about", label: "About" },
+              { to: "/analysis", label: "Analysis" },
               { to: "/videos", label: "YouTube Shorts Archive" },
+
               { to: "/topics", label: "Topics" },
               { to: "/contact", label: "Contact" },
 
