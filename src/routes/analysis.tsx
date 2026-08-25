@@ -16,16 +16,17 @@ export const Route = createFileRoute("/analysis")({
   ),
   head: () => ({
     meta: [
-      { title: "Analysis — From the GeoNexus360 Desk" },
+      { title: "GeoNexus360 Analysis — Geopolitics & History Explained" },
       {
         name: "description",
         content:
-          "Long-form analysis, context and perspectives on the forces shaping our world — the complete public archive of GeoNexus360 essays.",
+          "Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world.",
       },
-      { property: "og:title", content: "Analysis — From the GeoNexus360 Desk" },
+      { property: "og:title", content: "GeoNexus360 Analysis" },
       {
         property: "og:description",
-        content: "Long-form analysis, context and perspectives on the forces shaping our world.",
+        content:
+          "Independent analysis and educational explainers on geopolitics, history, international relations, diplomacy and the forces shaping our world.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
