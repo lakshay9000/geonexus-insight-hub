@@ -77,7 +77,10 @@ function Page() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setVisible(PAGE_SIZE);
+              }}
               placeholder="Search analysis"
               className="w-full rounded-full border border-[oklch(0.762_0.128_86_/_0.22)] bg-[oklch(0.12_0.02_265_/_0.7)] py-3 pl-11 pr-5 text-sm text-foreground/90 placeholder:text-foreground/40 outline-none transition-colors focus:border-[oklch(0.762_0.128_86_/_0.55)]"
             />
