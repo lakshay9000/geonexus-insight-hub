@@ -63,7 +63,9 @@ function SectionLink({ to, label }: { to: string; label: string }) {
 
 function Index() {
   const { data } = useSuspenseQuery(latestShortsQueryOptions());
+  const { data: analysis } = useSuspenseQuery(analysisQueryOptions());
   const shorts = data.shorts;
+
   const featuredShort = shorts[0];
   const latestShorts = shorts.slice(1, 7);
 
