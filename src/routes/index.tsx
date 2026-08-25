@@ -158,8 +158,12 @@ function Index() {
         />
       </section>
 
+      {/* FROM THE GEONEXUS360 DESK */}
+      <DeskSection posts={analysis.posts} />
+
       {/* WATCH GEONEXUS360 */}
       <WatchCTA />
+
 
       <section id="about" className="mx-auto max-w-[1280px] px-6 py-28 lg:px-10 lg:py-40">
         <AboutSummary />
