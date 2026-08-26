@@ -115,7 +115,7 @@ function Page() {
 
         <div className="mt-8">
           <AnalysisGrid
-            posts={filtered}
+            posts={shown}
             emptyMessage={
               posts.length === 0
                 ? "New analysis from the GeoNexus360 desk will appear here shortly."
@@ -123,6 +123,19 @@ function Page() {
             }
           />
         </div>
+
+        {filtered.length > shown.length && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              className="rounded-full border border-[oklch(0.762_0.128_86_/_0.4)] px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-[oklch(0.762_0.128_86_/_0.1)]"
+            >
+              Load More Analysis
+            </button>
+          </div>
+        )}
+
 
         <div className="mt-14">
           <a
