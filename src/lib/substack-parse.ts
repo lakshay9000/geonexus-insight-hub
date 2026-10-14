@@ -67,26 +67,43 @@ export function parseSubstackFeed(xml: string): SubstackPost[] {
     });
   }
 
-  return sortPosts(dedupe(posts));
+  return normalizePosts(posts);
 }
 
-function dedupe(posts: SubstackPost[]): SubstackPost[] {
-  const seen = new Set<string>();
-  const out: SubstackPost[] = [];
-  for (const post of posts) {
-    const key = post.url.replace(/[?#].*$/, "").replace(/\/$/, "").toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(post);
+function canonicalPostUrl(post: SubstackPost): string {
+  try {
+    const url = new URL(post.url);
+    url.search = "";
+    url.hash = "";
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return url.toString().toLowerCase();
+  } catch {
+    return post.url.replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
   }
-  return out;
 }
 
-function sortPosts(posts: SubstackPost[]): SubstackPost[] {
-  return [...posts].sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+function publishedTime(post: SubstackPost): number {
+  const timestamp = Date.parse(post.publishedAt);
+  return Number.isNaN(timestamp) ? Number.NEGATIVE_INFINITY : timestamp;
+}
+
+/** Deduplicate by canonical URL and return valid publication dates newest first. */
+export function normalizePosts(posts: SubstackPost[]): SubstackPost[] {
+  const byUrl = new Map<string, SubstackPost>();
+  for (const post of posts) {
+    const key = canonicalPostUrl(post) || post.id;
+    const previous = byUrl.get(key);
+    if (!previous || publishedTime(post) > publishedTime(previous)) byUrl.set(key, post);
+  }
+
+  return [...byUrl.values()].sort((a, b) => publishedTime(b) - publishedTime(a));
+}
+
+export function latestPosts(posts: SubstackPost[], limit = 3): SubstackPost[] {
+  return normalizePosts(posts).slice(0, Math.max(0, limit));
 }
 
 /** Fresh feed items win; cached-only items are preserved as archive. */
 export function mergePosts(fresh: SubstackPost[], cached: SubstackPost[]): SubstackPost[] {
-  return sortPosts(dedupe([...fresh, ...cached]));
+  return normalizePosts([...fresh, ...cached]);
 }
