@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
-  latestPosts,
   SUBSTACK_URL,
   formatPostDate,
   type SubstackPost,
 } from "@/lib/substack.functions";
+import { latestPosts } from "@/lib/substack-parse";
 
 /* ---------- SINGLE ARTICLE CARD ---------- */
 export function AnalysisCard({ post }: { post: SubstackPost }) {
