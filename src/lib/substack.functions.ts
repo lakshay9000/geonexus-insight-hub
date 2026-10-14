@@ -26,10 +26,10 @@ export const analysisQueryOptions = () =>
 
 export const getSubstackPosts = createServerFn({ method: "GET" }).handler(async () => {
   const { getCachedPosts, savePostsCache } = await import("@/lib/substack.server");
-  const { parseSubstackFeed, mergePosts } = await import("@/lib/substack-parse");
+  const { normalizePosts, parseSubstackFeed, mergePosts } = await import("@/lib/substack-parse");
 
   const cached = await getCachedPosts();
-  const cachedPosts = (cached?.data ?? []) as SubstackPost[];
+  const cachedPosts = normalizePosts((cached?.data ?? []) as SubstackPost[]);
 
   if (cached && new Date(cached.expires_at).getTime() > Date.now()) {
     return { posts: cachedPosts, fetchedAt: cached.fetched_at };

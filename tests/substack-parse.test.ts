@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { latestPosts, normalizePosts, type SubstackPost } from "../src/lib/substack-parse";
+import { latestPosts, normalizePosts } from "../src/lib/substack-parse";
+import type { SubstackPost } from "../src/lib/substack.functions";
 
 const makePost = (id: string, publishedAt: string, url = `https://geonexus360.substack.com/p/${id}`): SubstackPost => ({
   id,

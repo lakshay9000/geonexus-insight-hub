@@ -87,12 +87,12 @@ export function DeskSection({ posts }: { posts: SubstackPost[] }) {
       <div className="mx-auto max-w-[1280px] px-6 py-24 sm:px-8 lg:px-10 lg:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[700px]">
-            <div className="font-display text-[10px] uppercase tracking-[0.32em] text-gold-bright/80">
+            <h2 className="font-serif text-3xl leading-[1.2] text-gold sm:text-4xl lg:text-[2.5rem]">
               From the GeoNexus360 Desk
-            </div>
-            <h2 className="mt-5 font-serif text-3xl leading-[1.2] text-gold sm:text-4xl lg:text-[2.5rem]">
-              Latest analysis, explainers &amp; perspectives
             </h2>
+            <p className="mt-3 font-display text-[10px] uppercase tracking-[0.28em] text-gold-bright/80">
+              Latest analysis, explainers &amp; perspectives
+            </p>
             <p className="mt-4 text-base leading-[1.8] text-foreground/75 sm:text-[1.05rem]">
               Long-form analysis, context and perspectives on the forces shaping our world.
             </p>
