@@ -5,6 +5,7 @@ import { Search, ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero } from "@/components/site/PageShell";
 import { AnalysisGrid } from "@/components/site/substack";
 import { analysisQueryOptions, SUBSTACK_URL } from "@/lib/substack.functions";
+import { normalizePosts } from "@/lib/substack-parse";
 
 export const Route = createFileRoute("/analysis")({
   loader: ({ context }) => context.queryClient.ensureQueryData(analysisQueryOptions()),
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/analysis")({
 
 function Page() {
   const { data } = useSuspenseQuery(analysisQueryOptions());
-  const posts = data.posts;
+  const posts = normalizePosts(data.posts);
 
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("all");
