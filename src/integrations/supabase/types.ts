@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      articles: {
+        Row: {
+          author_id: string
+          author_name: string
+          category: string
+          content: Json
+          cover_image: string | null
+          created_at: string
+          id: string
+          keywords: string[]
+          meta_description: string
+          published_at: string | null
+          related_youtube_id: string | null
+          scheduled_at: string | null
+          seo_title: string
+          slug: string
+          sources: Json
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author_id: string
+          author_name?: string
+          category?: string
+          content?: Json
+          cover_image?: string | null
+          created_at?: string
+          id?: string
+          keywords?: string[]
+          meta_description?: string
+          published_at?: string | null
+          related_youtube_id?: string | null
+          scheduled_at?: string | null
+          seo_title?: string
+          slug: string
+          sources?: Json
+          status?: string
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          author_name?: string
+          category?: string
+          content?: Json
+          cover_image?: string | null
+          created_at?: string
+          id?: string
+          keywords?: string[]
+          meta_description?: string
+          published_at?: string | null
+          related_youtube_id?: string | null
+          scheduled_at?: string | null
+          seo_title?: string
+          slug?: string
+          sources?: Json
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       substack_cache: {
         Row: {
           cache_key: string
@@ -35,6 +125,24 @@ export type Database = {
           expires_at?: string
           fetched_at?: string
           id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -70,10 +178,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -200,6 +314,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "editor"],
+    },
   },
 } as const
