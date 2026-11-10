@@ -13,6 +13,7 @@ export type ArticleRecord = {
   title: string;
   summary: string;
   cover_image: string | null;
+  cover_storage_path?: string | null;
   category: string;
   author_id: string;
   author_name: string;
@@ -73,7 +74,7 @@ function publicCoverUrl(path: string | null): Promise<string | null> {
 }
 
 async function withCoverUrl(article: ArticleRecord): Promise<ArticleRecord> {
-  return { ...article, cover_image: await publicCoverUrl(article.cover_image) };
+  return { ...article, cover_storage_path: article.cover_image, cover_image: await publicCoverUrl(article.cover_image) };
 }
 
 export const publishedArticlesQueryOptions = () => queryOptions({
@@ -84,6 +85,7 @@ export const publishedArticlesQueryOptions = () => queryOptions({
 
 export const getPublishedArticles = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  await supabaseAdmin.rpc("publish_due_articles");
   const { data, error } = await supabaseAdmin
     .from("articles")
     .select(articleFields)
@@ -99,6 +101,7 @@ export const getPublishedArticle = createServerFn({ method: "GET" })
   .inputValidator((value: unknown) => z.object({ slug: z.string().min(1).max(100) }).parse(value))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.rpc("publish_due_articles");
     const { data: row, error } = await supabaseAdmin
       .from("articles")
       .select(articleFields)
