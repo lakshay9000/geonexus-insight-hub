@@ -185,6 +185,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      publish_due_articles: { Args: never; Returns: number }
     }
     Enums: {
       app_role: "admin" | "editor"

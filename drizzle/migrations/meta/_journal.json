@@ -15,6 +15,13 @@
       "when": 1794230174794,
       "tag": "0001_editor_identity_and_cover_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794300617002,
+      "tag": "0002_secure_article_helpers_and_scheduled_release",
+      "breakpoints": true
     }
   ]
 }
