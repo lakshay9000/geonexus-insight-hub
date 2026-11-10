@@ -60,21 +60,16 @@ function serializeArticle(row: Record<string, unknown>): ArticleRecord {
   } as ArticleRecord;
 }
 
-function publicCoverUrl(path: string | null): Promise<string | null> {
-  if (!path) return Promise.resolve(null);
-  return (async () => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await supabaseAdmin.storage.from("article-covers").createSignedUrl(path, 60 * 60 * 24 * 7);
-    if (error) {
-      console.error("[articles] Could not sign a cover image URL:", error.message);
-      return null;
-    }
-    return data.signedUrl;
-  })();
-}
-
 async function withCoverUrl(article: ArticleRecord): Promise<ArticleRecord> {
-  return { ...article, cover_storage_path: article.cover_image, cover_image: await publicCoverUrl(article.cover_image) };
+  if (!article.cover_image) return { ...article, cover_storage_path: null };
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const request = getRequest();
+  const origin = request?.url ? new URL(request.url).origin : "";
+  return {
+    ...article,
+    cover_storage_path: article.cover_image,
+    cover_image: `${origin}/api/public/article-covers/${encodeURIComponent(article.slug)}`,
+  };
 }
 
 export const publishedArticlesQueryOptions = () => queryOptions({
