@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Play, ArrowRight, Youtube, Instagram, Mail } from "lucide-react";
 import heroEarth from "@/assets/hero-earth.jpg";
-import featuredShortImg from "@/assets/featured-short.jpg";
-import { developments, topics, shorts, YOUTUBE_URL, INSTAGRAM_URL, EMAIL } from "./data";
+import { topics, YOUTUBE_URL, INSTAGRAM_URL, EMAIL } from "./data";
 import { formatDuration, type YouTubeShort } from "@/lib/youtube.functions";
 
 /* ---------- HERO ---------- */
@@ -55,13 +54,13 @@ export function Hero() {
       <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-20 px-6 py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:px-10 lg:py-40">
         <div className="flex flex-col items-start text-left">
           <h1
-            className="animate-fade-up max-w-[16ch] bg-gradient-to-br from-[oklch(0.92_0.11_92)] via-[oklch(0.79_0.14_86)] to-[oklch(0.6_0.11_74)] bg-clip-text font-serif italic font-medium text-transparent leading-[1.16] tracking-[-0.01em] text-[2.35rem] sm:text-[3rem] lg:text-[3.6rem] xl:text-[4.05rem]"
+            className="animate-fade-up max-w-[17ch] bg-gradient-to-br from-[oklch(0.92_0.11_92)] via-[oklch(0.79_0.14_86)] to-[oklch(0.6_0.11_74)] bg-clip-text font-display font-semibold text-transparent leading-[1.12] tracking-normal text-[2.25rem] sm:text-[2.8rem] lg:text-[3.4rem] xl:text-[3.75rem]"
             style={{ animationDelay: "120ms" }}
           >
             Making Sense of World Headlines
           </h1>
           <p
-            className="animate-fade-up mt-9 max-w-[600px] text-[1.25rem] leading-[1.8] text-white/85"
+            className="animate-fade-up mt-5 max-w-[600px] text-[1.25rem] leading-[1.75] text-white/85"
             style={{ animationDelay: "280ms" }}
           >
             GeoNexus360 decodes the history, politics and geopolitics behind the headlines —
@@ -130,25 +129,15 @@ export function CredibilityStrip() {
 
 /* ---------- FEATURED SHORT ---------- */
 export function FeaturedShort({ short }: { short?: YouTubeShort }) {
-  const fallback = {
-    title: "Why the Strait of Hormuz Still Runs the World Economy",
-    description:
-      "Roughly a fifth of the world's oil sails through a 33-kilometre-wide chokepoint. In sixty seconds, we unpack why the Strait of Hormuz remains the single most consequential piece of water on the planet — and what shifting alliances in the Gulf mean for prices, sanctions and India's energy security.",
-    url: YOUTUBE_URL,
-    thumbnail: featuredShortImg,
-    duration: "PT1M4S",
-    tag: "Energy · Chokepoints",
+  if (!short) return null;
+  const item = {
+    title: short.title,
+    description: short.description,
+    url: short.url,
+    thumbnail: short.thumbnail,
+    duration: formatDuration(short.duration),
+    tag: "YouTube Shorts",
   };
-  const item = short
-    ? {
-        title: short.title,
-        description: short.description,
-        url: short.url,
-        thumbnail: short.thumbnail,
-        duration: formatDuration(short.duration),
-        tag: "YouTube Shorts",
-      }
-    : fallback;
 
   return (
     <section className="relative overflow-hidden border-y border-navy bg-navy-surface/20">
@@ -245,47 +234,25 @@ export function SectionHeader({
 }
 
 /* ---------- DEVELOPMENTS ---------- */
-export function DevelopmentsGrid({ limit, shorts }: { limit?: number; shorts?: YouTubeShort[] }) {
-  const items = limit ? developments.slice(0, limit) : developments;
+export function DevelopmentsGrid({ items, shorts }: { items: YouTubeShort[]; shorts?: YouTubeShort[] }) {
+  const videosById = new Map((shorts ?? items).map((short) => [short.id, short]));
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {items.map((d, i) => {
-        const relatedShort = shorts?.[i];
+      {items.map((item) => {
+        const related = item.relatedArticleUrl ? item : undefined;
         return (
-          <article
-            key={d.title}
-            className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface/60 hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <img
-                src={d.image}
-                alt={d.title}
-                loading="lazy"
-                width={1200}
-                height={800}
-                className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.06_260)] via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full border border-[oklch(0.82_0.15_85_/_0.4)] bg-[oklch(0.16_0.06_260_/_0.8)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
-                {d.category}
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="font-serif text-xl leading-snug text-gold transition-colors group-hover:text-[oklch(0.72_0.2_55)]">
-                {d.title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground/70">
-                {d.summary}
-              </p>
-              <a
-                href={relatedShort?.url ?? YOUTUBE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 self-start text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright transition-colors hover:text-[oklch(0.72_0.2_55)]"
-              >
-                <Play size={12} fill="currentColor" /> Watch Related Short
-              </a>
-            </div>
+          <article key={item.id} className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface/60 hover:border-gold/60 hover:shadow-gold-glow">
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="block">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img src={item.thumbnail} alt={item.title} loading="lazy" width={1200} height={800} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+                <span className="absolute left-4 top-4 rounded-full border border-gold/40 bg-background/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-bright backdrop-blur">YouTube Short</span>
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-xl leading-snug text-gold transition-colors group-hover:text-orange-accent">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/70">{item.description}</p>
+              </div>
+            </a>
+            {related && videosById.get(related.id) && <a href={related.url} target="_blank" rel="noopener noreferrer" className="mx-6 mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-gold-bright"><Play size={12} fill="currentColor" /> Watch Related Short</a>}
           </article>
         );
       })}
@@ -294,51 +261,27 @@ export function DevelopmentsGrid({ limit, shorts }: { limit?: number; shorts?: Y
 }
 
 /* ---------- SHORTS ---------- */
-export function ShortsGrid({ items }: { items?: YouTubeShort[] }) {
-  const gradients = [
-    "from-[oklch(0.32_0.12_260)] to-[oklch(0.22_0.06_260)]",
-    "from-[oklch(0.35_0.15_40)] to-[oklch(0.22_0.06_260)]",
-    "from-[oklch(0.4_0.12_180)] to-[oklch(0.22_0.06_260)]",
-    "from-[oklch(0.38_0.14_20)] to-[oklch(0.22_0.06_260)]",
-    "from-[oklch(0.36_0.13_290)] to-[oklch(0.22_0.06_260)]",
-    "from-[oklch(0.4_0.16_65)] to-[oklch(0.22_0.06_260)]",
-  ];
-
-  const displayItems = items ?? shorts;
+export function ShortsGrid({ items = [] }: { items?: YouTubeShort[] }) {
+  const displayItems = items;
 
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {displayItems.map((s, i) => {
-        const isReal = "id" in s;
-        const url = isReal ? (s as YouTubeShort).url : YOUTUBE_URL;
-        const title = s.title;
-        const duration = isReal ? formatDuration((s as YouTubeShort).duration) : (s as { duration: string }).duration;
-        const thumbnail = isReal ? (s as YouTubeShort).thumbnail : undefined;
-        const tag = "tag" in s ? (s as { tag: string }).tag : "Shorts";
+      {displayItems.map((s) => {
+        const { url, title, duration, thumbnail } = s;
+        const tag = "Shorts";
 
         return (
           <a
-            key={title + i}
+            key={s.id}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
             className="group hover-lift relative flex flex-col overflow-hidden rounded-lg border border-navy bg-navy-surface hover:border-[oklch(0.72_0.2_55_/_0.6)] hover:shadow-gold-glow"
           >
             <div
-              className={`relative aspect-[9/16] max-h-[420px] overflow-hidden ${!thumbnail ? `bg-gradient-to-br ${gradients[i % gradients.length]}` : ""}`}
-              style={
-                thumbnail
-                  ? {
-                      backgroundImage: `url(${thumbnail})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }
-                  : undefined
-              }
+              className="relative aspect-[9/16] max-h-[420px] overflow-hidden bg-navy-surface"
             >
-              {!thumbnail && (
-                <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 30% 30%, oklch(0.9 0.17 90 / 0.4), transparent 50%)" }} />
-              )}
+              <img src={thumbnail} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-[oklch(0.16_0.06_260_/_0.7)] backdrop-blur transition-all group-hover:scale-110 group-hover:bg-[oklch(0.72_0.2_55)] group-hover:border-[oklch(0.72_0.2_55)]">
                   <Play size={22} fill="currentColor" className="text-gold group-hover:text-[oklch(0.16_0.06_260)] translate-x-0.5" />

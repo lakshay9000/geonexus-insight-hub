@@ -72,6 +72,17 @@ async function withCoverUrl(article: ArticleRecord): Promise<ArticleRecord> {
   };
 }
 
+async function withEditorCoverUrl(article: ArticleRecord): Promise<ArticleRecord> {
+  if (!article.cover_image) return { ...article, cover_storage_path: null };
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin.storage.from("article-covers").createSignedUrl(article.cover_image, 60 * 60 * 2);
+  if (error) {
+    console.error("[articles] Could not create an editor cover preview:", error.message);
+    return { ...article, cover_storage_path: article.cover_image, cover_image: null };
+  }
+  return { ...article, cover_storage_path: article.cover_image, cover_image: data.signedUrl };
+}
+
 export const publishedArticlesQueryOptions = () => queryOptions({
   queryKey: ["articles", "published"],
   queryFn: () => getPublishedArticles(),
@@ -120,7 +131,7 @@ export const listEditorArticles = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin.from("articles").select(articleFields).order("updated_at", { ascending: false });
     if (error) throw new Error("Your articles could not be loaded.");
-    return Promise.all((data ?? []).map((row) => withCoverUrl(serializeArticle(row))));
+    return Promise.all((data ?? []).map((row) => withEditorCoverUrl(serializeArticle(row))));
   });
 
 export const saveArticle = createServerFn({ method: "POST" })
@@ -170,7 +181,38 @@ export const saveArticle = createServerFn({ method: "POST" })
       console.error("[articles] Save failed:", error.message);
       throw new Error("The article could not be saved. Please try again.");
     }
-    return withCoverUrl(serializeArticle(saved));
+    return withEditorCoverUrl(serializeArticle(saved));
+  });
+
+export const getEditorProfile = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: allowed, error: roleError } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "editor",
+    });
+    if (roleError || !allowed) throw new Error("You do not have permission to manage articles.");
+    const { data, error } = await context.supabase.from("profiles").select("display_name, avatar_url").eq("id", context.userId).maybeSingle();
+    if (error) throw new Error("Your author profile could not be loaded.");
+    return { display_name: data?.display_name ?? "", avatar_url: data?.avatar_url ?? null };
+  });
+
+export const saveEditorProfile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((value: unknown) => z.object({ display_name: z.string().trim().min(1).max(100) }).parse(value))
+  .handler(async ({ data, context }) => {
+    const { data: allowed, error: roleError } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "editor",
+    });
+    if (roleError || !allowed) throw new Error("You do not have permission to manage articles.");
+    const { error } = await context.supabase.from("profiles").upsert({
+      id: context.userId,
+      display_name: data.display_name,
+      updated_at: new Date().toISOString(),
+    });
+    if (error) throw new Error("Your author profile could not be saved.");
+    return { display_name: data.display_name };
   });
 
 export const deleteArticle = createServerFn({ method: "POST" })

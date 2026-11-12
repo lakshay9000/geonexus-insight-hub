@@ -12,18 +12,20 @@ import {
   CredibilityStrip,
   WatchCTA,
 } from "@/components/site/sections";
+import { PublishedArticleGrid } from "@/components/site/ArticleCards";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { latestShortsQueryOptions } from "@/lib/youtube.functions";
 import { analysisQueryOptions } from "@/lib/substack.functions";
 import { DeskSection } from "@/components/site/substack";
-import { historyExplainers, geopoliticsConcepts, politicsIdeas } from "@/components/site/data";
+import { publishedArticlesQueryOptions } from "@/lib/articles.functions";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(latestShortsQueryOptions()),
       context.queryClient.ensureQueryData(analysisQueryOptions()),
+      context.queryClient.ensureQueryData(publishedArticlesQueryOptions()),
     ]);
   },
 
@@ -64,6 +66,7 @@ function SectionLink({ to, label }: { to: string; label: string }) {
 function Index() {
   const { data } = useSuspenseQuery(latestShortsQueryOptions());
   const { data: analysis } = useSuspenseQuery(analysisQueryOptions());
+  const { data: articles } = useSuspenseQuery(publishedArticlesQueryOptions());
   const shorts = data.shorts;
 
   const featuredShort = shorts[0];
@@ -87,7 +90,7 @@ function Index() {
           />
           <SectionLink to="/world" label="All Developments" />
         </div>
-        <DevelopmentsGrid limit={6} shorts={shorts} />
+          <DevelopmentsGrid items={shorts.slice(0, 6)} />
         <div className="mt-16">
           <ShortsGrid items={latestShorts} />
         </div>
@@ -104,7 +107,7 @@ function Index() {
             />
             <SectionLink to="/history" label="All History" />
           </div>
-          <EditorialGrid items={historyExplainers} limit={6} />
+          <PublishedArticleGrid articles={articles.filter((article) => article.category.toLowerCase().includes("history")).slice(0, 6)} shorts={shorts} emptyMessage="No published history articles yet. New work will appear here when it is ready." />
         </div>
       </section>
 
@@ -118,7 +121,7 @@ function Index() {
           />
           <SectionLink to="/geopolitics" label="All Geopolitics" />
         </div>
-        <EditorialGrid items={geopoliticsConcepts} limit={6} />
+        <PublishedArticleGrid articles={articles.filter((article) => article.category.toLowerCase().includes("geopolitics")).slice(0, 6)} shorts={shorts} emptyMessage="No published geopolitics explainers yet. New work will appear here when it is ready." />
       </section>
 
       {/* POLITICS & IDEAS */}
@@ -132,7 +135,7 @@ function Index() {
             />
             <SectionLink to="/politics-ideas" label="All Ideas" />
           </div>
-          <EditorialGrid items={politicsIdeas} limit={6} />
+          <PublishedArticleGrid articles={articles.filter((article) => /politics|international relations|ideas/i.test(article.category)).slice(0, 6)} shorts={shorts} emptyMessage="No published politics or international-relations articles yet. New work will appear here when it is ready." />
         </div>
       </section>
 
@@ -146,16 +149,7 @@ function Index() {
           />
           <SectionLink to="/countries" label="All Countries" />
         </div>
-        <EditorialGrid
-          items={[
-            { category: "India", title: "Strategic Autonomy in a Multipolar World", summary: "Balancing Washington, Moscow and Beijing while building industrial and defence capacity." },
-            { category: "China", title: "Rare Earths, Belt and Road, and Tech Power", summary: "How economic scale is converted into strategic leverage." },
-            { category: "United States", title: "Alliances, Export Controls and Industrial Policy", summary: "The instruments behind American primacy — and their limits." },
-            { category: "Russia", title: "Energy Leverage and the Post-Sanctions Economy", summary: "Pipelines, the Arctic and a reoriented trade map." },
-            { category: "Middle East", title: "Oil, Chokepoints and Shifting Alignments", summary: "Gulf diplomacy, normalisation and the security of global energy." },
-            { category: "Europe", title: "Energy Transition and Strategic Dependence", summary: "Industrial policy, defence rearmament and supply-chain exposure." },
-          ]}
-        />
+        <PublishedArticleGrid articles={articles.filter((article) => /india|china|united states|russia|europe|middle east/i.test(article.category)).slice(0, 6)} shorts={shorts} emptyMessage="Country coverage will appear here as original articles are published." />
       </section>
 
       {/* FROM THE GEONEXUS360 DESK */}
