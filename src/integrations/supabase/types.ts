@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -19,7 +19,7 @@ export type Database = {
           author_id: string
           author_name: string
           category: string
-          content: Json
+          content: NonNullable<Json>
           cover_image: string | null
           created_at: string
           id: string
@@ -30,17 +30,18 @@ export type Database = {
           scheduled_at: string | null
           seo_title: string
           slug: string
-          sources: Json
+          sources: NonNullable<Json>
           status: string
           summary: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           author_name?: string
           category?: string
-          content?: Json
+          content?: NonNullable<Json>
           cover_image?: string | null
           created_at?: string
           id?: string
@@ -51,7 +52,7 @@ export type Database = {
           scheduled_at?: string | null
           seo_title?: string
           slug: string
-          sources?: Json
+          sources?: NonNullable<Json>
           status?: string
           summary?: string
           title: string
@@ -61,7 +62,7 @@ export type Database = {
           author_id?: string
           author_name?: string
           category?: string
-          content?: Json
+          content?: NonNullable<Json>
           cover_image?: string | null
           created_at?: string
           id?: string
@@ -72,7 +73,7 @@ export type Database = {
           scheduled_at?: string | null
           seo_title?: string
           slug?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           status?: string
           summary?: string
           title?: string
@@ -88,6 +89,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -107,21 +109,22 @@ export type Database = {
       substack_cache: {
         Row: {
           cache_key: string
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           fetched_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           fetched_at?: string
           id?: string
         }
         Update: {
           cache_key?: string
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           fetched_at?: string
           id?: string
@@ -134,6 +137,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -150,15 +154,16 @@ export type Database = {
         Row: {
           cache_key: string
           channel_id: string | null
-          data: Json
+          data: NonNullable<Json>
           expires_at: string
           fetched_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           channel_id?: string | null
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           fetched_at?: string
           id?: string
@@ -166,7 +171,7 @@ export type Database = {
         Update: {
           cache_key?: string
           channel_id?: string | null
-          data?: Json
+          data?: NonNullable<Json>
           expires_at?: string
           fetched_at?: string
           id?: string
@@ -185,7 +190,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      publish_due_articles: { Args: never; Returns: number }
+      publish_due_articles: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       app_role: "admin" | "editor"
