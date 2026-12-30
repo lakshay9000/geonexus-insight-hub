@@ -108,7 +108,7 @@ export default async function handler(
       })
       .filter((post) => post.title && post.url);
 
-    res.status(200).json({ posts });
+    res.status(200).json({ posts, configured: true });
   } catch {
     res.status(502).json({
       posts: [],
