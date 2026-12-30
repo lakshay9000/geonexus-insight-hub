@@ -17,7 +17,7 @@ type VercelResponse = {
 
 function decode(value: string) {
   return value
-    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
@@ -29,7 +29,7 @@ function decode(value: string) {
 function tag(xml: string, name: string) {
   const match = xml.match(
     new RegExp(
-      "<" + name + "(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</" + name + ">",
+      "<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">",
       "i"
     )
   );
@@ -69,7 +69,7 @@ export default async function handler(
     const xml = await response.text();
 
     const items = [...xml.matchAll(
-      /<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi
+      /<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi
     )]
       .map((m) => m[1])
       .slice(0, 6);
@@ -81,7 +81,7 @@ export default async function handler(
 
         const description = tag(item, "description")
           .replace(/<[^>]*>/g, " ")
-          .replace(/\\s+/g, " ")
+          .replace(/\s+/g, " ")
           .slice(0, 180);
 
         const date = tag(item, "pubDate");
