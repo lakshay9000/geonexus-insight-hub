@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, Youtube, Mail, Menu, X, Play, BookOpen, Globe2 } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Instagram, Youtube, Mail, Menu, X, Play, Globe2 } from "lucide-react";
+import heroEarth from "./assets/hero-earth.jpg";
 
 type Post = { id: string; title: string; url: string; excerpt: string; image: string | null; date: string };
 type Video = { id: string; title: string; thumbnail: string; url: string; publishedAt: string };
@@ -70,7 +71,7 @@ function App() {
             </div>
             <div className="hero-meta"><span><Globe2 size={15}/> GLOBAL PERSPECTIVES</span><span className="meta-dot"/><span>CONCISE. RIGOROUS. VISUAL.</span></div>
           </div>
-          <div className="hero-art" aria-hidden="true"><div className="earth-glow"/><div className="earth"><div className="earth-lines"/></div><div className="orbit orbit-a"/><div className="orbit orbit-b"/><span className="art-label label-top">THE WORLD, CONNECTED</span><span className="art-label label-bottom">PERSPECTIVE / 360°</span></div>
+          <div className="hero-art" aria-hidden="true"><div className="earth-glow"/><div className="earth"><img className="earth-image" src={heroEarth} alt="Illuminated Earth viewed from space"/><div className="earth-lines"/></div><div className="orbit orbit-a"/><div className="orbit orbit-b"/><span className="art-label label-top">THE WORLD, CONNECTED</span><span className="art-label label-bottom">PERSPECTIVE / 360°</span></div>
           <a className="scroll-cue" href="#world"><span/> SCROLL TO EXPLORE</a>
         </section>
 
