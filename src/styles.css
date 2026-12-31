@@ -13,3 +13,7 @@
 @media(max-width:560px){.hero{min-height:730px;padding-top:130px}.hero h1{font-size:53px;letter-spacing:-2px}.hero-art{right:-42%;top:57%;width:110vw;opacity:.32}.hero-lede{font-size:14px;max-width:330px}.hero-meta{margin-top:48px;flex-wrap:wrap;font-size:8px}.scroll-cue{bottom:25px}.intro-band{align-items:flex-start;flex-direction:column;padding:34px 24px}.intro-band p{font-size:18px}.section,.watch-section,.social-section,.topics-section{padding:72px 22px}.section-heading h2,.social-copy h2{font-size:43px}.post-grid,.video-grid{grid-template-columns:1fr;gap:32px}.section-footer{align-items:flex-start;flex-direction:column;margin-top:35px}.instagram-grid{gap:8px}.instagram-empty{min-height:240px}.topics-grid{grid-template-columns:1fr}.topic-item:nth-child(odd){border-right:0}.topic-item strong{font-size:16px}.about-section{padding:75px 24px;grid-template-columns:1fr;gap:18px}.about-mark{font-size:100px}.about-content h2{font-size:42px}.footer{padding:28px 24px;gap:16px}.footer-note{width:100%;order:2}.footer-links{order:3;gap:14px}.copyright{order:4;margin-left:auto}.section-topline{font-size:8px;letter-spacing:1.2px}}
 
 .earth-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:.78;mix-blend-mode:screen;filter:saturate(.72) sepia(.18);}
+
+/* Subtle Earth rotation only */
+.earth-image{animation:earth-spin 90s linear infinite;transform-origin:center center;}
+@keyframes earth-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
