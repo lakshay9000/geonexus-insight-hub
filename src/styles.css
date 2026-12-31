@@ -17,3 +17,60 @@
 /* Subtle Earth rotation only */
 .earth-image{animation:earth-spin 90s linear infinite;transform-origin:center center;}
 @keyframes earth-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+
+/* Mobile polish: clearer spacing, touch feedback and lightweight motion */
+@media (max-width: 850px) {
+  .hero-art { opacity: .48; }
+  .hero-copy { animation: mobile-copy-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .post-card, .video-card, .topic-item, .instagram-card {
+    animation: mobile-item-in .65s ease both;
+  }
+  .post-card:nth-child(2), .video-card:nth-child(2), .topic-item:nth-child(2) { animation-delay: .08s; }
+  .post-card:nth-child(3), .video-card:nth-child(3), .topic-item:nth-child(3) { animation-delay: .16s; }
+  .button, .social-actions a, .topic-item { -webkit-tap-highlight-color: transparent; }
+  .button:active, .social-actions a:active, .topic-item:active {
+    transform: scale(.98);
+  }
+  .post-visual, .video-thumb { border-radius: 3px; }
+  .video-placeholder { gap: 28px; padding: 28px 20px; }
+  .placeholder-orbit { flex: 0 0 110px; width: 110px; height: 110px; }
+  .video-placeholder h3 { font-size: 25px; }
+}
+@media (max-width: 560px) {
+  .site-header { padding-inline: 20px; }
+  .brand { font-size: 15px; letter-spacing: 1.5px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .hero { min-height: 700px; padding: 122px 22px 100px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 53px); line-height: 1.08; }
+  .hero-art { right: -25%; top: 61%; width: 100vw; opacity: .38; }
+  .earth { inset: 19%; }
+  .art-label { font-size: 7px; letter-spacing: 1.3px; }
+  .hero-lede { font-size: 14px; line-height: 1.75; }
+  .hero-actions { gap: 18px; }
+  .button { min-height: 46px; }
+  .hero-meta { gap: 10px 13px; line-height: 1.6; }
+  .scroll-cue { left: 22px; }
+  .section-topline { align-items: flex-start; line-height: 1.6; }
+  .section-heading h2, .social-copy h2 { line-height: 1.12; }
+  .post-info h3, .video-card h3 { font-size: 21px; }
+  .video-placeholder { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .placeholder-orbit { width: 92px; height: 92px; flex-basis: 92px; }
+  .video-placeholder h3 { font-size: 24px; }
+  .social-actions a { min-height: 44px; }
+  .topic-item { min-height: 58px; padding-inline: 6px; }
+  .footer-links { flex-wrap: wrap; }
+}
+@keyframes mobile-copy-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mobile-item-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .post-card, .video-card, .topic-item, .instagram-card {
+    animation: none !important;
+  }
+}
